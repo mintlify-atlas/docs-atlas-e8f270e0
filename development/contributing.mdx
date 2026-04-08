@@ -1,0 +1,219 @@
+---
+title: "Contributing"
+description: "How to contribute to Notepad3: reporting bugs, submitting pull requests, adding translations, and following the project's code conventions."
+---
+
+## Overview
+
+Contributions to Notepad3 are welcome. The project is licensed under the **BSD 3-Clause License** and hosted on GitHub at [github.com/rizonesoft/Notepad3](https://github.com/rizonesoft/Notepad3).
+
+There is no formal code of conduct beyond a straightforward expectation: focus on the project and the code, and treat others with basic civility.
+
+## Ways to contribute
+
+<CardGroup cols={2}>
+  <Card title="Report bugs" icon="bug" href="https://github.com/rizonesoft/Notepad3/issues">
+    Open an issue on GitHub with clear steps to reproduce, your OS version, and the Notepad3 version (visible in Help → About).
+  </Card>
+  <Card title="Submit pull requests" icon="code-pull-request" href="https://github.com/rizonesoft/Notepad3">
+    Fork the repository, create a feature branch, and open a PR against `master`. See the build guide before starting.
+  </Card>
+  <Card title="Translate" icon="language" href="/reference/localization">
+    Add or improve translations in the `language\` directory. Each locale is a separate directory with `.rc` resource files.
+  </Card>
+  <Card title="Building" icon="hammer" href="/development/building">
+    Read the build guide to set up Visual Studio 2022 and build Notepad3 locally before making code changes.
+  </Card>
+</CardGroup>
+
+### Reporting bugs
+
+When opening a bug report, include:
+
+- Steps to reproduce the issue
+- Expected behavior vs. actual behavior
+- Your Windows version and architecture (x64, ARM64, etc.)
+- The Notepad3 version (from **Help → About**)
+- A sample file if the issue is file-specific
+
+### Submitting pull requests
+
+<Steps>
+  <Step title="Fork and clone">
+    Fork the repository on GitHub and clone your fork locally.
+  </Step>
+  <Step title="Create a feature branch">
+    Use a descriptive branch name. Do not commit directly to `master`.
+
+    ```bash
+    git checkout -b feature/my-improvement
+    ```
+  </Step>
+  <Step title="Build locally">
+    Follow the [building guide](/development/building) to verify your changes compile cleanly across at least one platform (x64 is recommended for local development).
+  </Step>
+  <Step title="Open a pull request">
+    Submit your PR against the `master` branch. The CI will automatically build all four platforms (Win32, x64, x64\_AVX2, ARM64). All builds must pass.
+  </Step>
+</Steps>
+
+### Adding translations
+
+Translations live in `language\` under a `np3_LANG_COUNTRY\` subdirectory for each locale. To contribute a translation:
+
+1. Copy the English locale directory (`language\np3_en_us\`) as a starting point
+2. Translate the strings in `strings_*.rc`
+3. Build the solution to verify the new language DLL compiles
+
+When adding a **new UI string** to the codebase (not just translating an existing one), follow the full string resource workflow described in the [code conventions](#adding-string-resources) section below.
+
+## Code conventions
+
+### Formatting
+
+- **Indentation:** 4 spaces (no tabs in C/C++ source; Lexilla code preserves upstream tabs)
+- **Brace style:** Stroustrup (as configured in `src\.clang-format`)
+- **Pointer alignment:** left-aligned (`int* p`, not `int *p`)
+- **Column limit:** none
+- **Include sorting:** disabled (preserve existing order)
+- **String safety:** use `strsafe.h` throughout; deprecated string functions (`strcpy`, `sprintf`, etc.) are disabled
+
+Apply `clang-format` to your changes before committing. The `.clang-format` file in `src\` is the authoritative configuration.
+
+### Type conventions
+
+Use the project's defined types rather than raw primitives:
+
+| Use | Instead of |
+|-----|-----------|
+| `DocPos` | `int` or `long` for document byte positions |
+| `DocLn` | `int` for line numbers |
+| `cpi_enc_t` | `int` for encoding identifiers |
+| `HSTRINGW` | `WCHAR*` for dynamic wide strings |
+| `HPATHL` | `WCHAR*` for file paths |
+
+### Scintilla interaction
+
+Always use the `SciCall.h` wrapper functions. Do not add raw `SendMessage(hwnd, SCI_XXX, ...)` calls:
+
+```c
+// Correct
+DocPos len = SciCall_GetTextLength();
+SciCall_Undo();
+
+// Incorrect — never do this
+DocPos len = (DocPos)SendMessage(hwndEdit, SCI_GETTEXTLENGTH, 0, 0);
+SendMessage(hwndEdit, SCI_UNDO, 0, 0);
+```
+
+If a wrapper does not exist for the message you need, add it to `SciCall.h` following the `DeclareSciCall{V|R}{0|01|1|2}` macro pattern. See the [architecture guide](/development/architecture) for details.
+
+### Global state
+
+Application state lives in the global structs `Globals`, `Settings`, `Settings2`, `Flags`, and `Paths` (defined in `Notepad3.c`). Access state through these structs — do not add new top-level global variables.
+
+### Path and string handles
+
+<AccordionGroup>
+  <Accordion title="WriteAccessBuf — dangling pointer warning">
+    **Never use a pointer obtained from `Path_WriteAccessBuf()` or `StrgWriteAccessBuf()` after any operation that may reallocate or swap the underlying buffer of the same handle.** The pointer becomes dangling (use-after-free).
+
+    Operations that invalidate the buffer include:
+    - `Path_CanonicalizeEx()`, `Path_Swap()`, `StrgSwap()`
+    - `Path_ExpandEnvStrings()`, `ExpandEnvironmentStrgs()`
+    - `Path_Append()`, `Path_Reset()`, `Path_NormalizeEx()`, `Path_AbsoluteFromApp()`, `Path_RelativeToApp()`
+    - `StrgCat()`, `StrgInsert()`, `StrgFormat()`, `StrgReset()`
+
+    Safe pattern after any of these operations:
+    - **Read-only:** use `Path_Get(h)` or `StrgGet(h)` — always returns the current buffer pointer
+    - **Read-write:** re-obtain with `ptr = Path_WriteAccessBuf(h, 0)` (size 0 = no resize, just returns current pointer)
+  </Accordion>
+  <Accordion title="Creating directories">
+    Use `Path_CreateDirectoryEx(hpth)` (a `PathLib` wrapper around `SHCreateDirectoryExW`) to recursively create directory trees. Check the result with:
+
+    ```c
+    HRESULT hr = Path_CreateDirectoryEx(hpth);
+    if (SUCCEEDED(hr) || hr == HRESULT_FROM_WIN32(ERROR_ALREADY_EXISTS)) {
+        // success
+    }
+    ```
+
+    See `CreateIniFile()` in `src\Config\Config.cpp` for the canonical pattern.
+  </Accordion>
+  <Accordion title="Win32 file API wrappers">
+    Never call Win32 file APIs directly with a raw path from `Path_Get(hpth)`. Use the `PathLib` wrappers instead — they apply the long-path prefix (`\\?\`) when necessary:
+
+    | Use | Instead of |
+    |-----|-----------|
+    | `Path_CreateFile(hpth, ...)` | `CreateFileW(Path_Get(hpth), ...)` |
+    | `Path_DeleteFile(hpth)` | `DeleteFileW(Path_Get(hpth))` |
+    | `Path_MoveFileEx(src, dest, ...)` | `MoveFileExW(...)` |
+    | `Path_IsExistingFile(hpth)` | `GetFileAttributesW(...)` + check |
+  </Accordion>
+</AccordionGroup>
+
+### Adding string resources
+
+When adding a new UI string, update all 27 locale files:
+
+<Steps>
+  <Step title="Define the string ID">
+    Add a `#define` to `language\common_res.h`. Use the next available ID in the appropriate range — 13xxx for errors/warnings, 14xxx for info/prompts:
+
+    ```c
+    #define IDS_MUI_MY_NEW_STRING   14042
+    ```
+  </Step>
+  <Step title="Add the English string">
+    Add the string to `language\np3_en_us\strings_en_us.rc` in the matching `STRINGTABLE` block:
+
+    ```rc
+    STRINGTABLE
+    BEGIN
+        IDS_MUI_MY_NEW_STRING   "My new message text"
+    END
+    ```
+  </Step>
+  <Step title="Add placeholders to all other locales">
+    Add the same English text as a placeholder to all other 25+ locale `strings_*.rc` files. Translators will update them later.
+
+    <Tip>
+      The project's Python virtual environment at `.venv\` is useful for scripting this across all 26 locale files at once. Use `.venv\Scripts\python.exe` to run a helper script.
+    </Tip>
+  </Step>
+  <Step title="Use the string in code">
+    Display the string using the appropriate message box function:
+
+    ```c
+    InfoBoxLng(MB_ICONWARNING, NULL, IDS_MUI_MY_NEW_STRING);
+    // or for a yes/no prompt:
+    if (IsYesOkay(MessageBoxLng(MB_YESNO | MB_ICONQUESTION, NULL, IDS_MUI_MY_NEW_STRING))) {
+        // user confirmed
+    }
+    ```
+
+    `Settings.MuteMessageBeep` determines whether to use `InfoBoxLng` (silent) or `MessageBoxLng` (with sound). Provide both paths where relevant.
+  </Step>
+</Steps>
+
+## Getting help and support
+
+- **Bug reports and feature requests:** [github.com/rizonesoft/Notepad3/issues](https://github.com/rizonesoft/Notepad3/issues)
+- **General support:** [rizonesoft.com/contact-us](https://rizonesoft.com/contact-us)
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Building from Source" icon="hammer" href="/development/building">
+    Set up Visual Studio 2022 and build Notepad3 locally.
+  </Card>
+  <Card title="Architecture" icon="sitemap" href="/development/architecture">
+    Understand the codebase structure before making changes.
+  </Card>
+  <Card title="Adding Syntax Lexers" icon="code" href="/development/adding-lexers">
+    Add support for a new programming language.
+  </Card>
+  <Card title="Localization" icon="language" href="/reference/localization">
+    Reference for the translation system and locale file structure.
+  </Card>
+</CardGroup>

@@ -1,0 +1,103 @@
+{
+  "projectType": "general",
+  "projectName": "Notepad3",
+  "projectDescription": "A fast, lightweight, Scintilla-based text editor for Windows with syntax highlighting for 55+ languages, AES-256 encryption, PCRE2 regex, and a portable design.",
+  "theme": "almond",
+  "primaryColor": "#fcf7f7",
+  "lightColor": "#040404",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/editing",
+              "features/syntax-highlighting",
+              "features/search-and-replace",
+              "features/file-handling",
+              "features/user-interface"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/overview",
+              "configuration/settings",
+              "configuration/advanced-settings",
+              "configuration/statusbar",
+              "configuration/themes"
+            ]
+          },
+          {
+            "group": "Tools",
+            "pages": [
+              "tools/minipath",
+              "tools/grepwin",
+              "tools/command-line",
+              "tools/encryption"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/keyboard-shortcuts",
+              "reference/supported-languages",
+              "reference/localization"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Development",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "development/building",
+              "development/architecture",
+              "development/adding-lexers",
+              "development/contributing"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Syntax highlighting for 55+ programming languages via Scintilla and Lexilla",
+    "PCRE2 regular expression engine for Find & Replace",
+    "AES-256 Rijndael file encryption and decryption",
+    "Encoding detection powered by uchardet with support for dozens of encodings",
+    "Portable design — runs from USB drives with no installation required",
+    "Dark mode support with customizable colors",
+    "Code folding, bookmarks, and word auto-completion",
+    "High-DPI aware with customizable toolbar and status bar",
+    "27 language UI translations (MUI)",
+    "Companion tools: MiniPath file browser and grepWinNP3 search-in-files",
+    "Supports Windows x86, x64, x64 AVX2, and ARM64 architectures",
+    "File change monitoring with configurable check intervals"
+  ],
+  "publicApiSurface": [
+    "Notepad3.exe command-line options (/utf8, /g, /m, /s, /p, /f, /v, etc.)",
+    "Notepad3.ini [Settings] — UI-managed configuration",
+    "Notepad3.ini [Settings2] — advanced manual configuration",
+    "Notepad3.ini [Statusbar Settings] — status bar field layout",
+    "Notepad3.ini [Toolbar Labels] — toolbar icon labels",
+    "Notepad3.ini [Window] — window position settings",
+    "EDITLEXER struct pattern for adding syntax lexers",
+    "SciCall.h wrappers for Scintilla direct function calls",
+    "MiniPath keyboard shortcuts and INI configuration",
+    "grepWinNP3 integration via Ctrl+Shift+F"
+  ]
+}

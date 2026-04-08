@@ -1,0 +1,185 @@
+---
+title: Supported Languages
+description: Complete list of all 55+ programming languages and file formats supported by Notepad3 syntax highlighting, with file extensions and lexer details.
+---
+
+Notepad3 includes syntax highlighting for over 55 languages and file formats, powered by the [Lexilla](https://www.scintilla.org/Lexilla.html) lexer library. Each language is implemented as a dedicated lexer file in `src/StyleLexers/`.
+
+## Selecting a language
+
+- **Automatic detection** — Notepad3 detects the language from the file extension when you open a file.
+- **Manual selection** — Press `F12` to open the syntax scheme selector and choose any language.
+- **Emacs mode variable** — Add `mode: python;` (or any scheme name or extension) in the first or last 512 bytes of a file to force a specific language scheme.
+- **Command line** — Use `/s <scheme>` to select a syntax scheme when launching Notepad3.
+
+<Tip>
+You can set the default file extensions for any scheme in **Appearance → Customize Schemes** (`Ctrl+F12`). The scheme settings are stored in `Notepad3.ini`.
+</Tip>
+
+---
+
+## Languages by category
+
+<Tabs>
+  <Tab title="Web Technologies">
+
+| Language | Extensions | Lexer file |
+|----------|-----------|------------|
+| HTML / ASP / PHP / JSP | `html`, `htm`, `asp`, `aspx`, `shtml`, `xhtml`, `php`, `php3`, `phtml`, `htt`, `cfm`, `tpl`, `dtd`, `hta`, `htc`, `jsp`, `mht`, `jd` | `styleLexHTML.c` |
+| CSS / LESS / SASS / SCSS | `css`, `less`, `hss`, `sass`, `scss` | `styleLexCSS.c` |
+| JavaScript / JSX | `js`, `jse`, `jsm`, `jsx`, `as`, `mjs`, `qs` | `styleLexJS.c` |
+| JSON | `json`, `har`, `ipynb`, `jsonld`, `jsonc`, `jshintrc`, `eslintrc`, `babelrc` | `styleLexJSON.c` |
+| XML / SVG / XSLT | `xml`, `xsl`, `rss`, `svg`, `xul`, `xsd`, `xslt`, `axl`, `rdf`, `xaml`, `resx`, `plist`, `manifest` | `styleLexXML.c` |
+| YAML | `yaml`, `yml` | `styleLexYAML.c` |
+
+  </Tab>
+  <Tab title="Systems Programming">
+
+| Language | Extensions | Lexer file |
+|----------|-----------|------------|
+| C / C++ | `c`, `cpp`, `cxx`, `cc`, `h`, `hpp`, `hxx`, `hh`, `mm`, `idl`, `midl`, `inl`, `xpm`, `pch`, `cl` | `styleLexCPP.c` |
+| C# | `cs`, `csx`, `vala` | `styleLexCS.c` |
+| D | `d`, `dd`, `di` | `styleLexD.c` |
+| Dart | `dart` | `styleLexDart.c` |
+| Go | `go` | `styleLexGo.c` |
+| Java | `java`, `jad`, `aidl`, `bsh` | `styleLexJAVA.c` |
+| Kotlin | `kt`, `kts`, `ktm` | `styleLexKotlin.c` |
+| Pascal / Delphi | `pas`, `dpr`, `dpk`, `dfm`, `pp`, `lfm`, `lpr`, `fpd` | `styleLexPAS.c` |
+| Rust | `rs`, `rust` | `styleLexRust.c` |
+| Assembly | `asm`, `s`, `sx`, `inc`, `a51` | `styleLexASM.c` |
+| Fortran | `f`, `for`, `ftn`, `fpp`, `f90`, `f95`, `f03`, `f08`, `f15`, `f2k`, `hf` | `styleLexFortran.c` |
+| Verilog / SystemVerilog | `v`, `vh` | `styleLexVerilog.c` |
+| VHDL | `vhdl`, `vhd` | `styleLexVHDL.c` |
+
+  </Tab>
+  <Tab title="Scripting Languages">
+
+| Language | Extensions | Lexer file |
+|----------|-----------|------------|
+| Python | `py`, `pyw`, `pyx`, `pxd`, `pxi`, `boo`, `empy`, `cobra`, `gs` | `styleLexPY.c` |
+| Perl | `pl`, `pm`, `cgi`, `pod`, `plx`, `stp` | `styleLexPL.c` |
+| Ruby | `rb`, `ruby`, `rbw`, `rake`, `rjs`, `gemspec`, `podspec` | `styleLexRUBY.c` |
+| Shell Script (Bash/Zsh) | `sh`, `csh`, `zsh`, `bash`, `tcsh`, `m4`, `in` | `styleLexBASH.c` |
+| PowerShell | `ps1`, `psd1`, `psm1`, `psc1` | `styleLexPS.c` |
+| Lua | `lua`, `wlua`, `nse`, `luadoc`, `luax` | `styleLexLUA.c` |
+| Tcl | `tcl`, `itcl`, `tm`, `ts`, `tsx` | `styleLexTCL.c` |
+| Awk | `awk` | `styleLexAwk.c` |
+| Julia | `jl` | `styleLexJulia.c` |
+| AutoHotkey | `ahk`, `ahkl`, `ia`, `scriptlet` | `styleLexAHK.c` |
+| AutoIt3 | `au3` | `styleLexAU3.c` |
+| CoffeeScript | `coffee`, `cakefile` | `styleLexCOFFEESCRIPT.c` |
+| VBScript | `vbs`, `dsm` | `styleLexVBS.c` |
+| Visual Basic | `vb`, `bas`, `frm`, `cls`, `ctl`, `pag`, `dsr`, `dob` | `styleLexVB.c` |
+| KiXtart | `kix` | `styleLexKiX.c` |
+| AviSynth | `avs`, `avsi` | `styleLexAVS.c` |
+| Nim | `nim`, `nimrod` | `styleLexNim.c` |
+
+  </Tab>
+  <Tab title="Data & Config Formats">
+
+| Language | Extensions | Lexer file |
+|----------|-----------|------------|
+| TOML | `toml` | `styleLexTOML.c` |
+| JSON | `json`, `har`, `ipynb`, `jsonld` | `styleLexJSON.c` |
+| CSV | `csv` | `styleLexCSV.c` |
+| Markdown | `md`, `markdown`, `mdown`, `mkdn`, `mkd` | `styleLexMARKDOWN.c` |
+| INI / Config files | `ini`, `inf`, `properties`, `oem`, `sif`, `url`, `sed`, `theme`, `editorconfig` | `styleLexPROPS.c` |
+| Apache Config | `conf`, `cfg`, `cnf`, `htaccess`, `prefs`, `iface`, `prop`, `po`, `te` | `styleLexCONF.c` |
+| Registry files | `reg` | `styleLexRegistry.c` |
+| Diff / Patch | `diff`, `patch` | `styleLexDIFF.c` |
+| SQL | `sql`, `mysql`, `hsql`, `pkb` | `styleLexSQL.c` |
+
+  </Tab>
+  <Tab title="Other Languages">
+
+| Language | Extensions | Lexer file |
+|----------|-----------|------------|
+| Batch files | `bat`, `cmd` | `styleLexBAT.c` |
+| CMake | `cmake`, `ctest`, `CMakeLists.txt` | `styleLexCMAKE.c` |
+| Makefile | `mak`, `make`, `mk`, `dsp`, `am`, `pro`, `ninja`, `Makefile`, `Kbuild` | `styleLexMAK.c` |
+| NSIS installer | `nsi`, `nsh` | `styleLexNSIS.c` |
+| Inno Setup | `iss`, `isl`, `islu` | `styleLexINNO.c` |
+| LaTeX | `tex`, `latex`, `sty`, `texi`, `texinfo`, `txi` | `styleLexLaTex.c` |
+| MATLAB / Octave / Scilab | `matlab`, `m`, `sce`, `sci` | `styleLexMATLAB.c` |
+| R / S-Plus | `r`, `rdata`, `rds`, `rda` | `styleLexR.c` |
+| Resource Script | `rc`, `rc2`, `rct`, `rh`, `dlg`, `lang` | `styleLexRC.c` |
+| ABAQUS | `inp` | `styleLexAbaqus.c` |
+
+  </Tab>
+</Tabs>
+
+---
+
+## Complete lexer file list
+
+All 55+ lexer source files in `src/StyleLexers/`:
+
+<AccordionGroup>
+  <Accordion title="View all lexer files">
+
+| Lexer file | Language |
+|-----------|----------|
+| `styleLexAbaqus.c` | ABAQUS |
+| `styleLexAHK.c` | AutoHotkey Script |
+| `styleLexASM.c` | Assembly Script |
+| `styleLexAU3.c` | AutoIt3 Script |
+| `styleLexAVS.c` | AviSynth Script |
+| `styleLexAwk.c` | Awk Script |
+| `styleLexBASH.c` | Shell Script |
+| `styleLexBAT.c` | Batch Files |
+| `styleLexCMAKE.c` | CMake Script |
+| `styleLexCOFFEESCRIPT.c` | CoffeeScript |
+| `styleLexCONF.c` | Apache Config Files |
+| `styleLexCPP.c` | C/C++ Source Code |
+| `styleLexCS.c` | C# Source Code |
+| `styleLexCSS.c` | CSS Style Sheets |
+| `styleLexCSV.c` | CSV Prism |
+| `styleLexD.c` | D Source Code |
+| `styleLexDart.c` | Dart Source Code |
+| `styleLexDIFF.c` | Diff Files |
+| `styleLexFortran.c` | Fortran Source Code |
+| `styleLexGo.c` | Go Source Code |
+| `styleLexHTML.c` | Web Source Code (HTML/ASP/PHP) |
+| `styleLexINNO.c` | Inno Setup Script |
+| `styleLexJAVA.c` | Java Source Code |
+| `styleLexJS.c` | JavaScript |
+| `styleLexJSON.c` | JSON |
+| `styleLexJulia.c` | Julia Script |
+| `styleLexKiX.c` | KiXtart Script |
+| `styleLexKotlin.c` | Kotlin Source Code |
+| `styleLexLaTex.c` | LaTeX Files |
+| `styleLexLUA.c` | Lua Script |
+| `styleLexMAK.c` | Makefiles |
+| `styleLexMARKDOWN.c` | Markdown |
+| `styleLexMATLAB.c` | MATLAB |
+| `styleLexNim.c` | Nim Source Code |
+| `styleLexNSIS.c` | NSIS Script |
+| `styleLexPAS.c` | Pascal Source Code |
+| `styleLexPL.c` | Perl Script |
+| `styleLexPROPS.c` | Configuration Files (INI) |
+| `styleLexPS.c` | PowerShell Script |
+| `styleLexPY.c` | Python Script |
+| `styleLexR.c` | R / S-Plus Statistics |
+| `styleLexRC.c` | Resource Script |
+| `styleLexRegistry.c` | Registry Files |
+| `styleLexRUBY.c` | Ruby Script |
+| `styleLexRust.c` | Rust Source Code |
+| `styleLexSQL.c` | SQL Query |
+| `styleLexStandard.c` | Common Base (plain text) |
+| `styleLexTCL.c` | Tcl Script |
+| `styleLexTOML.c` | TOML Config |
+| `styleLexVB.c` | Visual Basic |
+| `styleLexVBS.c` | VBScript |
+| `styleLexVerilog.c` | Verilog HDL |
+| `styleLexVHDL.c` | VHDL |
+| `styleLexXML.c` | XML Document |
+| `styleLexYAML.c` | YAML |
+
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Adding a new language
+
+To add support for a new language, create a new lexer file and register it in `Styles.c`. See the [Adding Lexers](/development/adding-lexers) guide for step-by-step instructions.

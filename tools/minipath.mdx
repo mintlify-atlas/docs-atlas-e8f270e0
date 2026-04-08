@@ -1,0 +1,134 @@
+---
+title: "MiniPath File Browser"
+description: "MiniPath is a fast, lightweight file browser plugin that snaps to the Notepad3 window for quick file navigation."
+---
+
+MiniPath is a compact file browser that ships alongside Notepad3. Based on Florian Balmer's metapath, it lets you browse your filesystem and open files directly into Notepad3 — without leaving the editor.
+
+## Launching MiniPath
+
+Press **Ctrl+M** in Notepad3, or click the **Browse** button on the toolbar. MiniPath opens and, by default, snaps to the side of the Notepad3 window.
+
+<Tip>
+  Press **Ctrl+P** inside MiniPath to snap it to the Notepad3 window at any time.
+</Tip>
+
+## Keyboard shortcuts
+
+### Navigation
+
+| Shortcut | Action |
+|----------|--------|
+| `Enter` | Open selected file in an existing target window |
+| `Shift+Enter` | Open selected file in a new window |
+| `Alt+Enter` | Show properties of the selected object |
+| `Backspace` | Move to the parent directory |
+| `Ctrl+Backspace` | Move to the root directory |
+| `Alt+Left` | Go to the previous directory |
+| `Alt+Right` | Go to the next directory |
+| `Tab` | Move to the next control |
+| `Shift+Tab` | Move to the previous control |
+| `Ctrl+G` | Goto directory |
+| `Ctrl+D` | Change to another directory |
+| `Alt+Up` | Go to the next file |
+| `Alt+Down` | Go to the previous file |
+| `Alt+G` | Goto link target |
+
+### File operations
+
+| Shortcut | Action |
+|----------|--------|
+| `F2` | Rename the selected object |
+| `Del` | Delete the selected object (to Recycle Bin) |
+| `Shift+Del` | Delete the selected object (no recycling) |
+| `Ctrl+Shift+Del` | Delete file without confirmation |
+| `Ctrl+N` | Create a new file |
+| `Alt+D` | Create a new directory |
+| `Ctrl+S` | Save file to a new location |
+| `F6` | Copy or move the selected object to another location |
+| `Ctrl+K` | Create a link |
+| `Ctrl+L` | Launch the selected file |
+| `Alt+L` | Open the selected file with another application |
+| `Ctrl+Q` | Open file with the specified quick viewer |
+| `Ctrl+R` | Open the run dialog |
+
+### View and sorting
+
+| Shortcut | Action |
+|----------|--------|
+| `F5` | Update the directory view |
+| `Ctrl+1` | Sort files by name |
+| `Ctrl+2` | Sort files by size |
+| `Ctrl+3` | Sort files by type |
+| `Ctrl+4` | Sort files by date |
+| `Ctrl+5` | Sort files in reverse order |
+| `Ctrl+*` | Set file filter to `*.*` |
+| `Ctrl+M` | Specify a file filter |
+| `Alt+S` | Toggle the status bar |
+| `Alt+T` | Toggle the toolbar |
+
+### Settings and window
+
+| Shortcut | Action |
+|----------|--------|
+| `F7` | Save settings now |
+| `Ctrl+F7` | Jump to the MiniPath INI file |
+| `F9` | Edit the Favorites folder |
+| `F11` | Jump to the Favorites folder |
+| `F12` | View program settings |
+| `Ctrl+F12` | Set up the MiniPath target application |
+| `Ctrl+P` | Snap to the target window |
+| `Ctrl+Shift+P` | Move window to default position |
+| `Ctrl+T` | Toggle "Keep on top" option |
+| `Ctrl+U` | Toggle transparency mode |
+| `Ctrl+E` | Toggle "Activate target window" option |
+| `Ctrl+F` | Launch target application without any file |
+| `Ctrl+H` | Save settings |
+| `Alt+N` | Open a new window |
+| `Esc` | Exit or minimize MiniPath |
+| `F1` | Display version info |
+
+## Configuration
+
+MiniPath stores its settings in `minipath.ini`, located in the same folder as `minipath.exe`. Press **Ctrl+F7** inside MiniPath to open this file directly.
+
+Settings are saved with **F7** (save now) or through **F12** (program settings dialog).
+
+## Using a different file browser
+
+The Browse toolbar button in Notepad3 launches whatever program is set in the `filebrowser.exe` key under `[Settings2]` in `Notepad3.ini`. It defaults to `minipath.exe`, but you can replace it with any file manager.
+
+<Note>
+  Press **Ctrl+F7** in Notepad3 to open `Notepad3.ini` and edit `[Settings2]` directly.
+</Note>
+
+```ini
+; Default — MiniPath
+filebrowser.exe=minipath.exe
+
+; Windows Explorer
+filebrowser.exe=explorer.exe
+
+; Explorer++
+filebrowser.exe=Explorer++.exe
+
+; Q-Dir (64-bit)
+filebrowser.exe=Q-Dir_x64+.exe
+```
+
+The currently open file is passed as the last argument to whichever program you configure. Additional command-line switches can be appended after the executable name.
+
+<Warning>
+  If the path to the executable contains spaces and no arguments follow, use quadruple quoting: `filebrowser.exe=""path to/file.exe""`. With arguments, double quoting is sufficient: `filebrowser.exe="path to/file.exe" /arg`.
+</Warning>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Search in Files (grepWinNP3)" icon="magnifying-glass" href="/tools/grepwin">
+    Search and replace across multiple files with regex support
+  </Card>
+  <Card title="Keyboard shortcuts" icon="keyboard" href="/reference/keyboard-shortcuts">
+    Full shortcut reference for Notepad3 and MiniPath
+  </Card>
+</CardGroup>

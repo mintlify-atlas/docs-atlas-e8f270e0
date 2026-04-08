@@ -1,80 +1,73 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Open a file, explore automatic language detection, use find and replace, and configure Notepad3 settings in minutes."
 ---
 
-## Get started in three steps
+This guide walks you through the most common tasks in Notepad3. You will open a file, use search and replace, and adjust your settings.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Open a file">
+    Press **Ctrl+O** to open the file picker, or drag and drop a file onto the editor window. You can also launch Notepad3 from the command line and pass a file path as an argument:
 
-### Step 1: Set up your local environment
+    ```powershell
+    Notepad3.exe C:\path\to\file.txt
+    ```
+  </Step>
+  <Step title="Automatic language detection">
+    Notepad3 automatically detects the file type by extension and applies syntax highlighting. To change the scheme manually, press **F12** to open the syntax scheme picker. Press **Ctrl+F12** to open the full scheme customization dialog.
+  </Step>
+  <Step title="Find and replace">
+    Press **Ctrl+F** to open the Find dialog. Press **Ctrl+H** to open the Find and Replace dialog. Both support PCRE2 regular expressions — enable the regex option in the dialog to use patterns like `\d+` or `^#.*`.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    To search across multiple files, press **Ctrl+Shift+F** to open grepWinNP3.
+  </Step>
+  <Step title="Customize your settings">
+    Go to **Menu → Settings** for graphical configuration options. Press **Ctrl+F7** to open `Notepad3.ini` directly in the editor for advanced settings. Press **F7** to save your current settings to the INI file.
+  </Step>
+</Steps>
 
-### Step 2: Deploy your changes
+## Essential keyboard shortcuts
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+| Shortcut | Action |
+|----------|--------|
+| **Ctrl+O** | Open file |
+| **Ctrl+S** | Save file |
+| **F6** | Save file as |
+| **Ctrl+Z** | Undo |
+| **Ctrl+Y** | Redo |
+| **Ctrl+F** | Find |
+| **Ctrl+H** | Replace |
+| **Ctrl+W** | Toggle word wrap |
+| **F12** | Select syntax scheme |
+| **Ctrl+F7** | Open settings file (`Notepad3.ini`) |
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+For the complete list, see the [keyboard shortcuts reference](/reference/keyboard-shortcuts).
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+## Quick tips
 
-### Step 3: Go live
+<Tip>
+Press **Ctrl+Scroll** to zoom in and out. Zoom ranges from 10% to 1000%. Press **Ctrl+0** to reset zoom to 100%.
+</Tip>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+<Tip>
+Press **Ctrl+M** to open the MiniPath file browser panel for fast file navigation without leaving the editor.
+</Tip>
+
+<Tip>
+Press **Ctrl+Shift+F** to search for text across multiple files using grepWinNP3, the integrated file search tool.
+</Tip>
+
+<Tip>
+Hold **Alt** and drag with the mouse to make a rectangular (column) selection. This is useful for editing columnar data.
+</Tip>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Features" icon="star" href="/features/editing">
+    Explore editing features like code folding, bookmarks, and rectangular column selection.
+  </Card>
+  <Card title="Configuration" icon="gear" href="/configuration/overview">
+    Learn how to configure Notepad3 using the portable INI settings file.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

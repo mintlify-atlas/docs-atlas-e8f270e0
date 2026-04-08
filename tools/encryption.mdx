@@ -1,0 +1,124 @@
+---
+title: "File encryption"
+description: "Notepad3 supports AES-256 Rijndael encryption for protecting sensitive files, both through the editor UI and via the np3encrypt command-line batch tool."
+---
+
+Notepad3 includes built-in AES-256 Rijndael encryption so you can protect sensitive files without leaving the editor. Encryption is also available as a standalone command-line tool (`np3encrypt.exe`) for batch processing and scripting.
+
+## How it works
+
+Notepad3 uses **AES-256 in CBC mode** with a randomly generated initialization vector (IV). The encryption key is derived from your passphrase using **SHA-256**, producing a 256-bit key. The encrypted file begins with a 4-byte signature (`0x01020304`) followed by a format identifier, the IV, and the ciphertext.
+
+Two file formats are supported:
+
+| Format | Description |
+|--------|-------------|
+| File key | Encrypted with a single passphrase |
+| Master key | The file key is itself encrypted with a separate master passphrase, allowing a recovery key workflow |
+
+## Encrypting and decrypting in the editor
+
+Encryption is controlled via the **File → Set Encryption Passphrase...** menu item.
+
+<Steps>
+  <Step title="Set a passphrase">
+    Go to **File → Set Encryption Passphrase...** and enter a passphrase. This passphrase becomes the active encryption key for the current session.
+  </Step>
+  <Step title="Save the file">
+    Save the file with **Ctrl+S**. Notepad3 writes the file in encrypted format using the active passphrase.
+  </Step>
+  <Step title="Open an encrypted file">
+    Open the encrypted file normally with **Ctrl+O**. Notepad3 detects the encryption header and prompts for the passphrase before displaying the contents. The passphrase then becomes the default for any subsequent saves.
+  </Step>
+  <Step title="Remove encryption">
+    To save the file without encryption, clear the passphrase via **File → Set Encryption Passphrase...** (leave it blank), then save with **Ctrl+S**.
+  </Step>
+</Steps>
+
+<Warning>
+  If you forget your passphrase, the file cannot be recovered. There is no password reset or recovery mechanism. Store your passphrase securely.
+</Warning>
+
+## np3encrypt command-line tool
+
+`np3encrypt.exe` is a standalone Windows console application for batch encryption and decryption. It uses the same AES-256 format as the editor, so files encrypted by one tool can be decrypted by the other.
+
+### Usage
+
+```text
+np3encrypt {ef | em | df | dm} source destination {passphrase} [masterpassphrase]
+```
+
+### Operations
+
+| Operation | Description |
+|-----------|-------------|
+| `ef` | Encrypt `source` to `destination` using the file passphrase only |
+| `em` | Encrypt `source` to `destination` using both a file passphrase and a master passphrase |
+| `df` | Decrypt `source` to `destination` using the file passphrase |
+| `dm` | Decrypt `source` to `destination` using the master passphrase |
+
+### Examples
+
+Encrypt a file with a single passphrase:
+
+```text
+np3encrypt ef secret.txt secret.txt.enc "my passphrase"
+```
+
+Encrypt with a master key for recovery:
+
+```text
+np3encrypt em secret.txt secret.txt.enc "file passphrase" "master passphrase"
+```
+
+Decrypt using the file passphrase:
+
+```text
+np3encrypt df secret.txt.enc decrypted.txt "my passphrase"
+```
+
+Decrypt using the master passphrase (when the file was encrypted with `em`):
+
+```text
+np3encrypt dm secret.txt.enc decrypted.txt "master passphrase"
+```
+
+<Note>
+  The master key format (`em`/`dm`) is designed for enterprise or team workflows where an administrator needs a recovery path. The master passphrase encrypts the file key, which is then stored inside the encrypted file alongside the ciphertext.
+</Note>
+
+## Security considerations
+
+<AccordionGroup>
+  <Accordion title="Use a strong passphrase">
+    The AES-256 key is derived directly from your passphrase using SHA-256. A weak passphrase significantly reduces effective security. Use a long, random passphrase — at least 16 characters with mixed types — or a passphrase manager.
+  </Accordion>
+  <Accordion title="Protect the passphrase separately">
+    Notepad3 does not store passphrases. If you lose the passphrase, the file is unrecoverable. Consider storing passphrases in a dedicated password manager, not alongside the encrypted file.
+  </Accordion>
+  <Accordion title="Understand the file format">
+    The encrypted file contains the IV and optional master key block in plaintext. This is standard for CBC-mode AES and does not weaken security. The IV is randomly generated each time a file is encrypted.
+  </Accordion>
+  <Accordion title="Backup before encrypting">
+    Keep a plaintext backup in a secure location before encrypting important files. If something goes wrong during the process, you can recover from the backup.
+  </Accordion>
+</AccordionGroup>
+
+## Use cases
+
+- Protecting configuration files or credentials stored in a text file
+- Encrypting personal notes or journals
+- Securing source code or documentation before sharing via untrusted channels
+- Batch-encrypting files from build scripts using `np3encrypt`
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="File handling" icon="file" href="/features/file-handling">
+    Encoding detection, file change monitoring, and portable design
+  </Card>
+  <Card title="Command line" icon="terminal" href="/tools/command-line">
+    All command-line options for launching Notepad3
+  </Card>
+</CardGroup>

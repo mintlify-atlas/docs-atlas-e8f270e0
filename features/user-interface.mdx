@@ -1,0 +1,118 @@
+---
+title: "User Interface"
+description: "Notepad3 UI features: high-DPI support, dark mode, customizable status bar and toolbar, zoom, transparent window, word wrap, and more."
+---
+
+Notepad3 provides a clean, configurable interface that works well on high-resolution displays and supports both light and dark themes.
+
+## High-DPI support
+
+Notepad3 is high-DPI aware and ships with high-definition toolbar icons. The interface scales correctly on 4K and HiDPI displays without blurriness.
+
+The `LargeIconScalePrecent` setting in `[Settings2]` controls the display scale threshold at which larger file-type icons are used (default: 150%).
+
+## Dark mode
+
+Dark mode is activated automatically when the system uses a dark theme, or it can be toggled manually from Menu → View.
+
+The dark mode colors are configurable in `[Settings2]`:
+
+| Setting | Description |
+|---|---|
+| `DarkModeBkgColor=0x1F1F1F` | Editor background color |
+| `DarkModeBtnFaceColor=0x333333` | Button and panel face color |
+| `DarkModeTxtColor=0xEFEFEF` | Editor text color |
+
+<Note>
+Dark mode uses Windows 10/11 IAT hooks for the non-client area (title bar, scrollbars) to match the system dark theme.
+</Note>
+
+## Status bar
+
+The status bar displays up to 16 configurable fields. The visible fields, their order, and their widths are set in `[Statusbar Settings]` in `Notepad3.ini`.
+
+Available fields include line number, column, selected characters, selected lines, marked occurrences, file size, encoding, EOL mode, insert/overwrite mode, current scheme, TinyExpr evaluation, and Unicode code point at the caret.
+
+<Card title="Status bar configuration" href="/configuration/statusbar">
+  Full reference for configuring status bar fields, order, and display.
+</Card>
+
+## Toolbar labels
+
+You can display function names next to toolbar icons by adding entries to the `[Toolbar Labels]` section in `Notepad3.ini`. For example:
+
+```ini
+01=New
+02=Open
+04=Save
+10=Find
+11=Replace
+```
+
+<Card title="Settings reference" href="/configuration/settings">
+  Learn how to configure toolbar labels and other UI settings.
+</Card>
+
+## Zoom
+
+Zoom level ranges from 10% to 1000%.
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+Scroll` | Zoom in or out |
+| `Ctrl++` | Zoom in |
+| `Ctrl+-` | Zoom out |
+| `Ctrl+0` | Reset zoom to 100% |
+
+A tooltip displays the current zoom level briefly after each change. The tooltip duration is controlled by `ZoomTooltipTimeout` in `[Settings2]` (default: 3200 ms; set to `0` to disable).
+
+## Transparent window
+
+Press `Alt+G` to toggle transparent window mode. The opacity level is controlled by `OpacityLevel` in `[Settings2]` (default: 75%). The Find/Replace dialog has a separate `FindReplaceOpacityLevel` setting (default: 50%).
+
+## Focused view
+
+Press `Ctrl+Alt+V` to toggle focused view, which reduces visual distractions by hiding non-essential UI elements.
+
+## Word wrap
+
+Press `Ctrl+W` to toggle word wrap. This can also be forced on or off per-file using the `truncate-lines` Emacs file variable.
+
+## Line numbers
+
+Press `Ctrl+Shift+N` to toggle the line number margin.
+
+## Full-screen mode
+
+Press `F11` to toggle full-screen (full area window) mode. Additional position shortcuts:
+
+| Shortcut | Action |
+|---|---|
+| `F11` | Toggle full-screen |
+| `Ctrl+Shift+P` | Snap to default window position |
+| `Ctrl+F11` | Snap to initial default position |
+
+## Always on top
+
+Press `Alt+T` to keep the Notepad3 window above all other windows.
+
+## Reuse window
+
+Press `Ctrl+Shift+L` to toggle the reuse window mode. When enabled, opening a file from Explorer or another application reuses the existing Notepad3 window instead of opening a new one. This is also configurable via `ReuseWindow` in `[Settings2]`.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Configuration overview" href="/configuration/overview">
+    INI-based configuration reference.
+  </Card>
+  <Card title="Advanced settings" href="/configuration/advanced-settings">
+    Full `[Settings2]` parameter reference, including dark mode colors and opacity.
+  </Card>
+  <Card title="Status bar configuration" href="/configuration/statusbar">
+    Configure the 16-field status bar layout.
+  </Card>
+  <Card title="Keyboard shortcuts" href="/reference/keyboard-shortcuts">
+    Complete keyboard shortcut reference.
+  </Card>
+</CardGroup>

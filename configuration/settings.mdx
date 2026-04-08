@@ -1,0 +1,151 @@
+---
+title: "Settings"
+description: "Reference for the [Settings] INI section — UI-managed preferences you can configure through Notepad3's menus."
+---
+
+The `[Settings]` section holds all preferences that are managed through Notepad3's user interface via **Menu → Settings**. You do not need to edit this section manually — changes made in the UI are written here automatically when you save settings.
+
+<Tip>
+  Press **Ctrl+F7** to open the INI file directly in the editor if you want to inspect or copy these values.
+</Tip>
+
+## Saving settings
+
+Press **F7** or navigate to **Menu → File → Save Settings Now** to persist the current UI state to `Notepad3.ini`. Notepad3 will create the file if it does not yet exist.
+
+## Key settings
+
+### `SettingsVersion`
+
+```ini
+SettingsVersion=5
+```
+
+Internal version number. Notepad3 uses this to detect and migrate older configuration files. Do not change this value manually.
+
+### `Favorites`
+
+```ini
+Favorites=%APPDATA%\Rizonesoft\Notepad3\Favorites\
+```
+
+Path to the Favorites folder. Configurable through **Menu → Favorites → Add to Favorites**.
+
+### `AnalyzeReliableConfidenceLevel`
+
+```ini
+AnalyzeReliableConfidenceLevel=50
+```
+
+Confidence threshold (0–100) for the encoding analysis reliability indicator. When the detected encoding confidence falls below this value, Notepad3 marks the result as unreliable. Configure via **Menu → Settings → Encoding Defaults**, next to "Perform ANSI Code Page analysis".
+
+---
+
+## Toolbar Labels section
+
+The `[Toolbar Labels]` section controls whether function names appear beside toolbar icons. To enable labels, uncomment the lines for the buttons you want labeled.
+
+```ini
+[Toolbar Labels]
+01=New
+02=Open
+03=Browse
+04=Save
+05=Undo
+06=Redo
+07=Cut
+08=Copy
+09=Paste
+10=Find
+11=Replace
+12=Word Wrap
+13=Zoom In
+14=Zoom Out
+15=Scheme
+16=Customize Schemes
+17=Exit
+18=Save As
+19=Save Copy
+20=Delete
+21=Print
+22=Favorites
+23=Add to Favorites
+24=Toggle Folds
+25=Execute Document
+26=Focused View
+27=Monitoring Log
+28=History
+29=Always On Top
+30=Search in Files
+31=Reset Zoom
+32=New Empty Window
+```
+
+All 32 toolbar buttons and their corresponding label numbers:
+
+| # | Button label |
+|---|---|
+| 01 | New |
+| 02 | Open |
+| 03 | Browse |
+| 04 | Save |
+| 05 | Undo |
+| 06 | Redo |
+| 07 | Cut |
+| 08 | Copy |
+| 09 | Paste |
+| 10 | Find |
+| 11 | Replace |
+| 12 | Word Wrap |
+| 13 | Zoom In |
+| 14 | Zoom Out |
+| 15 | Scheme |
+| 16 | Customize Schemes |
+| 17 | Exit |
+| 18 | Save As |
+| 19 | Save Copy |
+| 20 | Delete |
+| 21 | Print |
+| 22 | Favorites |
+| 23 | Add to Favorites |
+| 24 | Toggle Folds |
+| 25 | Execute Document |
+| 26 | Focused View |
+| 27 | Monitoring Log |
+| 28 | History |
+| 29 | Always On Top |
+| 30 | Search in Files |
+| 31 | Reset Zoom |
+| 32 | New Empty Window |
+
+To show only labels for specific buttons, include only those entries. The reference INI ships with all entries commented out (no labels shown by default).
+
+---
+
+## Window section
+
+The `[Window]` section stores the saved default window position for each screen resolution.
+
+```ini
+[Window]
+<ResX>x<ResY> DefaultWindowPosition=
+```
+
+This value is managed by Notepad3 via **Menu → View → Position → Save as Default Position**. Recall the saved position with **Ctrl+Shift+P**.
+
+The key name encodes the screen resolution (e.g., `1920x1080 DefaultWindowPosition=`) so that different positions can be remembered for different display configurations.
+
+---
+
+## Toolbar Images section
+
+The `[Toolbar Images]` section allows you to specify custom toolbar bitmap files:
+
+```ini
+[Toolbar Images]
+BitmapDefault=<path>\Toolbar.bmp
+BitmapHot=<path>\ToolbarHot.bmp
+BitmapDisabled=<path>\ToolbarDisabled.bmp
+```
+
+Paths can be relative to the Notepad3 program directory or absolute. See [Themes and Color Schemes](/configuration/themes) for the built-in toolbar icon variants.

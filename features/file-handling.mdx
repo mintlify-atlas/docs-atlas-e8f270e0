@@ -1,0 +1,92 @@
+---
+title: "File Handling"
+description: "File handling in Notepad3: encoding detection, file monitoring, Emacs file variables, history, portable paths, and AES-256 encryption."
+---
+
+Notepad3 handles encoding detection, file monitoring, and history automatically, while giving you precise control over encoding selection and reload behavior.
+
+## Encoding detection
+
+When you open a file, Notepad3 uses [uchardet](https://www.freedesktop.org/wiki/Software/uchardet/) (the Mozilla encoding detection library) to identify the file's character encoding. The detected encoding is shown in the status bar.
+
+A confidence threshold (`AnalyzeReliableConfidenceLevel`, default 50) controls how confident the detector must be before accepting its result. You can tune this in Menu → Settings → Encoding Defaults.
+
+## Encoding shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Shift+F8` | Select UTF-8 as the default encoding |
+| `F9` | Open the encoding selection dialog for the current file |
+| `F8` | Reload the file with a selected source encoding |
+| `Alt+F8` | Ignore encoding tags (bypass file variable and BOM detection) |
+
+## Recode shortcuts
+
+Recode operations re-encode the in-memory content to a different encoding without reloading from disk:
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+Shift+A` | Recode to ANSI |
+| `Ctrl+Shift+O` | Recode to OEM |
+| `Ctrl+Shift+F10` | Recode to GB18030 |
+
+## File monitoring
+
+Notepad3 monitors open files for external changes using `FindFirstChangeNotificationW` on the parent directory. When a change is detected, you are prompted to reload.
+
+The monitoring interval is controlled by `FileCheckInterval` in `[Settings2]` (default: 2000 ms). Setting it to 200 ms or less triggers an immediate notification. The watching method can be set to poll-only, push-only, or both via `FileWatchingMethod`.
+
+<Tip>
+Use the `/l` command-line flag to launch Notepad3 in auto-reload mode, which automatically reloads modified files without prompting.
+</Tip>
+
+## Emacs file variables
+
+Notepad3 reads Emacs-style local variables from the first and last 512 bytes of each file. These variables influence how the file is opened and displayed:
+
+| Variable | Effect |
+|---|---|
+| `coding: utf-8;` | Sets the file encoding |
+| `mode: python;` | Forces a syntax scheme (by name or extension) |
+| `tab-width: 8;` | Sets the tab display width |
+| `c-basic-indent: 2;` | Sets the indentation size |
+| `indent-tabs-mode: nil;` | `nil`/`false`/`0` inserts spaces for indent; `true`/`1` uses tabs |
+| `truncate-lines: false;` | `nil`/`false`/`0` enables word wrap; `true`/`1` disables it |
+
+<Note>
+File variable parsing can be disabled globally by setting `NoFileVariables=1` in `[Settings2]`. Reload the current file with `Alt+F8` to bypass variable and encoding-tag parsing for a single session.
+</Note>
+
+## File history
+
+Notepad3 maintains a file history (recent files list) that preserves each file's last caret position and encoding. Reopen a recent file and the editor restores exactly where you left off.
+
+Open the history list with `Ctrl+Alt+H`.
+
+## Portable relative paths
+
+When `RelativeFileMRU=1` (the default) is set in `[Settings2]`, recent file paths on the same drive as `Notepad3.exe` are stored as relative paths. This makes the history fully portable across drive letter assignments, which is useful when running from a USB drive.
+
+The related `PortableMyDocs=1` setting stores paths relative to `My Documents` for portability across Windows versions.
+
+## AES-256 encryption
+
+Notepad3 supports AES-256 Rijndael encryption and decryption, both interactively within the editor and via a command-line batch tool.
+
+<Card title="Encryption tool" href="/tools/encryption">
+  Learn how to use Notepad3's AES-256 encryption and decryption features.
+</Card>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Configuration overview" href="/configuration/overview">
+    INI-based configuration reference.
+  </Card>
+  <Card title="Advanced settings" href="/configuration/advanced-settings">
+    Full reference for `[Settings2]` parameters.
+  </Card>
+  <Card title="Command-line tool" href="/tools/command-line">
+    Command-line flags including `/l` for auto-reload.
+  </Card>
+</CardGroup>

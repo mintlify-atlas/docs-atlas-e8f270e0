@@ -1,0 +1,167 @@
+---
+title: Localization
+description: Notepad3 supports 27 UI languages. Learn how to change the interface language, understand the language DLL system, and contribute translations.
+---
+
+Notepad3 ships with translations for 27 languages. The UI language is controlled by a single setting in `Notepad3.ini` and loaded from a language DLL at startup.
+
+## Changing the UI language
+
+Open `Notepad3.ini` (press `Ctrl+F7`) and set the `PreferredLanguageLocaleName` key in the `[Settings2]` section:
+
+```ini
+[Settings2]
+PreferredLanguageLocaleName=de-DE
+```
+
+Restart Notepad3 for the change to take effect. If the specified locale is not available, Notepad3 falls back to `en-US`.
+
+<Note>
+The default value is determined by your Windows OS language setting. You only need to set this manually if you want to override it.
+</Note>
+
+---
+
+## Supported languages
+
+Notepad3 includes translations for the following 27 languages:
+
+| Language | Locale code | Language directory |
+|----------|-------------|--------------------|
+| English (United States) | `en-US` | `np3_en_us/` |
+| Afrikaans (South Africa) | `af-ZA` | `np3_af_za/` |
+| Belarusian (Belarus) | `be-BY` | `np3_be_by/` |
+| Chinese (Simplified, China) | `zh-CN` | `np3_zh_cn/` |
+| Chinese (Traditional, Taiwan) | `zh-TW` | `np3_zh_tw/` |
+| Dutch (Netherlands) | `nl-NL` | `np3_nl_nl/` |
+| English (United Kingdom) | `en-GB` | `np3_en_gb/` |
+| Finnish (Finland) | `fi-FI` | `np3_fi_fi/` |
+| French (France) | `fr-FR` | `np3_fr_fr/` |
+| German (Germany) | `de-DE` | `np3_de_de/` |
+| Greek (Greece) | `el-GR` | `np3_el_gr/` |
+| Hindi (India) | `hi-IN` | `np3_hi_in/` |
+| Hungarian (Hungary) | `hu-HU` | `np3_hu_hu/` |
+| Indonesian (Indonesia) | `id-ID` | `np3_id_id/` |
+| Italian (Italy) | `it-IT` | `np3_it_it/` |
+| Japanese (Japan) | `ja-JP` | `np3_ja_jp/` |
+| Korean (Korea) | `ko-KR` | `np3_ko_kr/` |
+| Polish (Poland) | `pl-PL` | `np3_pl_pl/` |
+| Portuguese (Brazil) | `pt-BR` | `np3_pt_br/` |
+| Portuguese (Portugal) | `pt-PT` | `np3_pt_pt/` |
+| Russian (Russia) | `ru-RU` | `np3_ru_ru/` |
+| Slovak (Slovakia) | `sk-SK` | `np3_sk_sk/` |
+| Spanish (Spain) | `es-ES` | `np3_es_es/` |
+| Swedish (Sweden) | `sv-SE` | `np3_sv_se/` |
+| Turkish (Turkey) | `tr-TR` | `np3_tr_tr/` |
+| Vietnamese (Vietnam) | `vi-VN` | `np3_vi_vn/` |
+
+<Note>
+Spanish (Latin America) uses the same `es-ES` locale code. The Readme lists "Spanish (Spain & Latin America)" as a single combined translation.
+</Note>
+
+---
+
+## Language DLL system
+
+Notepad3 uses Windows Multilingual User Interface (MUI) resources. Each translation is compiled into a separate language DLL that is loaded at startup based on the `PreferredLanguageLocaleName` setting.
+
+### How it works
+
+1. At startup, Notepad3 reads `PreferredLanguageLocaleName` from `Notepad3.ini`.
+2. It looks for a matching language DLL in the `language\` subdirectory next to `Notepad3.exe`.
+3. If found, string resources are loaded from the DLL. If not found, the built-in English strings are used as fallback.
+
+The language loading logic lives in `src/MuiLanguage.c`.
+
+### Directory structure
+
+```
+Notepad3/
+├── Notepad3.exe
+└── language/
+    ├── np3_de_de/          # German translation
+    │   └── Notepad3.dll
+    ├── np3_fr_fr/          # French translation
+    │   └── Notepad3.dll
+    └── ...
+```
+
+Each `np3_LANG_COUNTRY/` directory in the repository contains `.rc` resource files:
+
+```
+language/
+├── common_res.h            # String resource ID definitions (shared)
+├── common_res.rc           # Common resource includes
+├── np3_en_us/              # English (US) — internal default
+│   └── strings_en_us.rc
+├── np3_de_de/              # German
+│   └── strings_de_de.rc
+└── ...                     # One directory per locale
+```
+
+---
+
+## Contributing a translation
+
+<AccordionGroup>
+  <Accordion title="Adding or improving a translation">
+
+Translations are stored as Windows RC string table files. To contribute:
+
+1. **Fork** the [Notepad3 repository](https://github.com/rizonesoft/Notepad3) on GitHub.
+2. **Navigate** to `language/np3_LANG_COUNTRY/` for your target locale.
+3. **Edit** the `strings_*.rc` file — each `STRINGTABLE` block maps string IDs to translated text.
+4. **Use the English file** at `language/np3_en_us/strings_en_us.rc` as the reference. All IDs in the English file must have a corresponding entry in your locale file.
+5. **Submit a pull request** against the `master` branch.
+
+<Tip>
+New string IDs added to the codebase start with English placeholder text in all locale files. Translators only need to update the strings that still match the English original.
+</Tip>
+
+  </Accordion>
+  <Accordion title="Adding a new locale">
+
+To add a completely new language that Notepad3 does not yet support:
+
+1. Create a new directory `language/np3_LANG_COUNTRY/` following the naming convention (e.g., `np3_uk_ua` for Ukrainian).
+2. Copy `language/np3_en_us/strings_en_us.rc` to your directory and rename it (e.g., `strings_uk_ua.rc`).
+3. Translate all strings in the new file.
+4. Add the new locale to the Visual Studio solution so it is compiled into a language DLL.
+5. Add `#define IDS_MUI_XXX` entries in `language/common_res.h` for any strings you add.
+6. Submit a pull request — the maintainers will help integrate the build configuration.
+
+  </Accordion>
+  <Accordion title="String resource ID ranges">
+
+String IDs in `language/common_res.h` follow these ranges:
+
+| Range | Purpose |
+|-------|---------|
+| `13xxx` | Errors and warnings |
+| `14xxx` | Info messages and prompts |
+
+When adding new strings, use the next available ID in the appropriate range.
+
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Emacs file variables for language detection
+
+Notepad3 reads Emacs-style file variables from the first and last 512 bytes of each file. These can specify encoding and syntax scheme independently of the file extension:
+
+```python
+# -*- coding: utf-8; mode: python; tab-width: 4 -*-
+```
+
+Relevant variables:
+
+| Variable | Effect |
+|----------|--------|
+| `coding: utf-8;` | File encoding |
+| `mode: python;` | Syntax scheme (name or extension) |
+
+This is useful for forcing a specific language scheme on files with non-standard extensions. See [Configuration](/configuration/settings) for the full list of supported Emacs variables.
+
+To disable file variable parsing, set `NoFileVariables=1` in `[Settings2]`, or reload the file with `Alt+F8` to bypass both file variable and encoding tag parsing for that session.

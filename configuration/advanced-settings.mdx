@@ -1,0 +1,505 @@
+---
+title: "Advanced Settings"
+description: "Reference for the [Settings2] INI section — manually edited advanced options, most of which require a restart to take effect."
+---
+
+The `[Settings2]` section contains advanced settings that can only be configured by directly editing `Notepad3.ini`. Press **Ctrl+F7** to open the file in the editor.
+
+<Warning>
+  Most `[Settings2]` changes require restarting Notepad3 before they take effect. The reference INI (`Build/Notepad3.ini`) ships with all entries commented out, showing default values.
+</Warning>
+
+---
+
+<AccordionGroup>
+
+<Accordion title="Localization">
+
+### `PreferredLanguageLocaleName`
+
+```ini
+PreferredLanguageLocaleName=en-US
+```
+
+Sets the UI language. The default is determined by the OS language setting; the internal fallback is `en-US`.
+
+| Language | Locale code |
+|---|---|
+| English / United States | `en-US` (internal default) |
+| Afrikaans / South Africa | `af-ZA` |
+| Belarusian / Belarus | `be-BY` |
+| German / Germany | `de-DE` |
+| Greek / Greece | `el-GR` |
+| English / United Kingdom | `en-GB` |
+| Spanish / Spain | `es-ES` |
+| French / France | `fr-FR` |
+| Hindi / India | `hi-IN` |
+| Hungarian / Hungary | `hu-HU` |
+| Indonesian / Indonesia | `id-ID` |
+| Italian / Italy | `it-IT` |
+| Japanese / Japan | `ja-JP` |
+| Korean / Korea | `ko-KR` |
+| Dutch / Netherlands | `nl-NL` |
+| Polish / Poland | `pl-PL` |
+| Portuguese / Brazil | `pt-BR` |
+| Portuguese / Portugal | `pt-PT` |
+| Russian / Russia | `ru-RU` |
+| Slovak / Slovakia | `sk-SK` |
+| Swedish / Sweden | `sv-SE` |
+| Turkish / Turkey | `tr-TR` |
+| Vietnamese / Vietnam | `vi-VN` |
+| Chinese Simplified / China | `zh-CN` |
+| Chinese Traditional / Taiwan | `zh-TW` |
+
+</Accordion>
+
+<Accordion title="IME and input">
+
+### `IMEInteraction`
+
+```ini
+IMEInteraction=0
+```
+
+Controls Input Method Editor (IME) interaction mode. The default value (`0`) uses the standard Windows IME behavior.
+
+</Accordion>
+
+<Accordion title="Date and time">
+
+### `DateTimeFormat`
+
+```ini
+DateTimeFormat=
+```
+
+Short date/time format, locale-dependent by default. Specify using [`strftime()`](https://docs.microsoft.com/en-us/cpp/c-runtime-library/reference/strftime-wcsftime-strftime-l-wcsftime-l) syntax. Leave empty to use the locale default.
+
+### `DateTimeLongFormat`
+
+```ini
+DateTimeLongFormat=
+```
+
+Long date/time format, locale-dependent by default. Uses [`strftime()`](https://docs.microsoft.com/en-us/cpp/c-runtime-library/reference/strftime-wcsftime-strftime-l-wcsftime-l) syntax.
+
+### `TimeStampRegEx`
+
+```ini
+TimeStampRegEx=
+```
+
+Regular expression for finding timestamps to update. Default: `\$Date:[^\$]+\$`
+
+### `TimeStampFormat`
+
+```ini
+TimeStampFormat=
+```
+
+Format string for writing timestamps. Default: `$Date: %Y/%m/%d %H:%M:%S $`
+
+Press **Shift+F5** to insert or update a timestamp using this format (e.g., `$Date: 2018/04/26 00:52:39 $`).
+
+<Note>
+  All `DateTime` formats accept [`strftime()`](https://docs.microsoft.com/en-us/cpp/c-runtime-library/reference/strftime-wcsftime-strftime-l-wcsftime-l) format strings. `TimeStampFormat` also accepts `%s` as a placeholder for a `DateTimeFormat`-formatted date/time string. If you define a custom `TimeStampFormat`, define a matching `TimeStampRegEx` so that "Update Timestamps" can find and replace them correctly.
+</Note>
+
+</Accordion>
+
+<Accordion title="Files and directories">
+
+### `DefaultDirectory`
+
+```ini
+DefaultDirectory=
+```
+
+Default directory for open/save dialogs when no file is currently open. Paths can be relative to the Notepad3 program directory.
+
+### `DefaultExtension`
+
+```ini
+DefaultExtension=txt
+```
+
+Default extension for saved files (omit the leading dot).
+
+### `filebrowser.exe`
+
+```ini
+filebrowser.exe=minipath.exe
+```
+
+External program launched by the Browse toolbar button. Defaults to MiniPath. Additional command-line switches can be appended. The currently opened file is passed as the last argument.
+
+<Note>
+  Pathnames with spaces need quadruple quoting (`""path to/file.exe""`) when no arguments follow, or double quoting (`"path to/file.exe" /arg`) when arguments are present.
+</Note>
+
+Alternative file browsers:
+
+```ini
+filebrowser.exe=explorer.exe         ; Windows Explorer
+filebrowser.exe=Explorer++.exe       ; Explorer++
+filebrowser.exe=Q-Dir_x64+.exe      ; Q-Dir
+```
+
+### `grepWin.exe`
+
+```ini
+grepWin.exe=grepWinNP3.exe
+```
+
+Integrated search-and-replace tool with regex support. Launch via **Ctrl+Shift+F**, **File → Launch → Search in Files**, or **Edit → Search → Search in Files**.
+
+### `FileCheckInterval`
+
+```ini
+FileCheckInterval=2000
+```
+
+Interval in milliseconds to check for external file modification. Minimum: 200 ms. If set to 200 or less, notification is immediate.
+
+### `FileWatchingMethod`
+
+```ini
+FileWatchingMethod=0    ;(0=both[default], 1=poll-only, 2=push-only)
+```
+
+Controls how Notepad3 detects external file changes.
+
+### `FileLoadWarningMB`
+
+```ini
+FileLoadWarningMB=4
+```
+
+Size limit (MB) above which a large-file warning is shown before loading. Set to `0` to disable the warning entirely.
+
+### `MultiFileArg`
+
+```ini
+MultiFileArg=0
+```
+
+Set to `1` to allow multiple files on the command line. The default (`0`) accepts a single file, matching Windows Notepad behavior. Use `+` and `-` command-line switches to override; `/z` behaves like `-`.
+
+</Accordion>
+
+<Accordion title="Editing behavior">
+
+### `NoCopyLineOnEmptySelection`
+
+```ini
+NoCopyLineOnEmptySelection=0
+```
+
+Set to `1` to prevent **Ctrl+C** from copying the current line when nothing is selected.
+
+### `NoCutLineOnEmptySelection`
+
+```ini
+NoCutLineOnEmptySelection=0
+```
+
+Set to `1` to prevent **Ctrl+X** from cutting the current line when nothing is selected.
+
+### `NoFileVariables`
+
+```ini
+NoFileVariables=0
+```
+
+Set to `1` to disable Emacs-style file variable parsing. Encoding tag parsing can be disabled separately in **Menu → File → Encoding → Default**.
+
+Notepad3 parses Emacs-style variables in the first and last 512 bytes of a file:
+
+| Variable | Effect |
+|---|---|
+| `coding: utf-8;` | File encoding tag |
+| `mode: python;` | Syntax scheme (name or extension) |
+| `tab-width: 8;` | Tab width |
+| `c-basic-indent: 2;` | Indentation size |
+| `indent-tabs-mode: nil;` | Insert tabs as spaces (`nil`/`false`/`0`) or not (`true`/`1`) |
+| `c-tab-always-indent: true;` | Tab key reformats whitespace (`true`/`1`) or not |
+| `fill-column: 64;` | Long-line limit (does not auto-show the visual marker) |
+| `truncate-lines: false;` | Word wrap: enable (`nil`/`false`/`0`), disable (`true`/`1`) |
+| `enable-local-variables: false;` | Disable variable parsing but keep encoding tags |
+
+To bypass both file variable and encoding tag parsing when opening, reload the file with **Alt+F8**.
+
+</Accordion>
+
+<Accordion title="Portability and window">
+
+### `PortableMyDocs`
+
+```ini
+PortableMyDocs=1
+```
+
+Store recent file paths relative to `My Documents` for USB portability across Windows versions. Enabled by default when `RelativeFileMRU=1`.
+
+### `OpacityLevel`
+
+```ini
+OpacityLevel=75
+```
+
+Window opacity percentage when transparent mode is active.
+
+### `FindReplaceOpacityLevel`
+
+```ini
+FindReplaceOpacityLevel=50
+```
+
+Find/Replace dialog opacity percentage when transparent mode is active.
+
+### `RelativeFileMRU`
+
+```ini
+RelativeFileMRU=1
+```
+
+Store recent file paths as relative when on the same drive or network share as `Notepad3.exe`. Useful for USB portability.
+
+### `ReuseWindow`
+
+```ini
+ReuseWindow=0
+```
+
+Managed by Notepad3 via **Menu → Settings → Window → Reuse Window** (**Ctrl+Shift+L**). When enabled, new instances hand off to the existing window instead of opening a second one.
+
+### `SingleFileInstance`
+
+```ini
+SingleFileInstance=1
+```
+
+Managed by Notepad3. Controls single-instance behavior.
+
+### `SaveBlankNewFile`
+
+```ini
+SaveBlankNewFile=true
+```
+
+Whether to prompt for save when closing an untitled document that contains only whitespace.
+
+### `SimpleIndentGuides`
+
+```ini
+SimpleIndentGuides=0
+```
+
+Set to `1` to prevent indentation guides from jumping across empty lines.
+
+</Accordion>
+
+<Accordion title="Appearance">
+
+### `DarkModeBkgColor`
+
+```ini
+DarkModeBkgColor=0x1F1F1F
+```
+
+Background color for dark mode, specified as a hex RGB value.
+
+### `DarkModeBtnFaceColor`
+
+```ini
+DarkModeBtnFaceColor=0x333333
+```
+
+Button face color for dark mode.
+
+### `DarkModeTxtColor`
+
+```ini
+DarkModeTxtColor=0xEFEFEF
+```
+
+Text color for dark mode.
+
+<Note>
+  These three colors control the application chrome (toolbar, status bar, dialogs) in dark mode. Syntax highlighting colors are controlled separately through the scheme editor.
+</Note>
+
+</Accordion>
+
+<Accordion title="Web actions">
+
+### `WebTemplate1`
+
+```ini
+WebTemplate1=https://google.com/search?q=%s
+WebTmpl1MenuName=Open Web Action 1
+```
+
+URL template for the first web action. `%s` is replaced with the selected text. The menu name can be customized via `WebTmpl1MenuName`.
+
+### `WebTemplate2`
+
+```ini
+WebTemplate2=https://en.wikipedia.org/w/index.php?search=%s
+WebTmpl2MenuName=Open Web Action 2
+```
+
+URL template for the second web action. Configurable in the same way as `WebTemplate1`.
+
+</Accordion>
+
+<Accordion title="Auto-completion">
+
+### `AutoCompleteFillUpChars`
+
+```ini
+AutoCompleteFillUpChars=
+```
+
+Characters that accept (fill up) an auto-completion item when typed. To accept on Enter:
+
+```ini
+AutoCompleteFillUpChars=\r\n
+```
+
+To also accept on `(` or `.`:
+
+```ini
+AutoCompleteFillUpChars=\r\n(.
+```
+
+### `AutoCompleteWordCharSet`
+
+```ini
+AutoCompleteWordCharSet=
+```
+
+Set automatically for CJK input languages. Custom character sets limit the auto-completion word list to words composed of these characters only (case-insensitive).
+
+### `ExtendedWhiteSpaceChars`
+
+```ini
+ExtendedWhiteSpaceChars=:
+```
+
+Additional ASCII characters treated as word delimiters for Accelerated Word Navigation.
+
+</Accordion>
+
+<Accordion title="Hyperlinks">
+
+### `HyperlinkShellExURLWithApp`
+
+```ini
+HyperlinkShellExURLWithApp=""
+```
+
+External application for **Ctrl+Click** on URLs. When empty, the OS default browser is used.
+
+### `HyperlinkShellExURLCmdLnArgs`
+
+```ini
+HyperlinkShellExURLCmdLnArgs="${URL}"
+```
+
+Command-line arguments for the URL application. Use `${URL}` as a placeholder for the clicked URL:
+
+```ini
+HyperlinkShellExURLCmdLnArgs="--incognito "${URL}""
+```
+
+</Accordion>
+
+<Accordion title="Fonts">
+
+### `CodeFontPrefPrioList`
+
+```ini
+CodeFontPrefPrioList="Cascadia Code,Cascadia Mono,Cousine,Fira Code,Source Code Pro,Roboto Mono,DejaVu Sans Mono,Inconsolata,Consolas,Lucida Console"
+```
+
+Ordered font priority list for the "Common Base" (code) scheme. Notepad3 uses the first installed font it finds in this list.
+
+### `TextFontPrefPrioList`
+
+```ini
+TextFontPrefPrioList="Cascadia Mono,Cousine,Roboto Mono,DejaVu Sans Mono,Inconsolata,Consolas,Lucida Console"
+```
+
+Ordered font priority list for the "Text Files" scheme.
+
+</Accordion>
+
+<Accordion title="Miscellaneous">
+
+### `AtomicFileSave`
+
+```ini
+AtomicFileSave=true
+```
+
+When `true`, files are saved atomically: written to a temporary file first, then moved over the original using `ReplaceFileW`. This prevents data loss if the save is interrupted.
+
+### `ExitOnESCSkipLevel`
+
+```ini
+ExitOnESCSkipLevel=2
+```
+
+Controls what the **Escape** key cancels:
+
+| Value | Behavior |
+|---|---|
+| `2` | Cancel each state separately: message boxes → selection → exit (default) |
+| `1` | Cancel message boxes; skip selection state |
+| `0` | Cancel all states and proceed to exit |
+
+### `UndoTransactionTimeout`
+
+```ini
+UndoTransactionTimeout=0
+```
+
+Timeout in milliseconds that groups keystrokes into a single undo transaction. Set to `1` (clamped to 10 ms minimum) to make nearly every keystroke a separate undo action. `0` disables the timer (groups aggressively).
+
+### `LexerSQLNumberSignAsComment`
+
+```ini
+LexerSQLNumberSignAsComment=1
+```
+
+When `1`, enables `#` as a line-comment character in MySQL-dialect SQL files. Set to `0` to disable.
+
+### `UchardetLanguageFilter`
+
+```ini
+UchardetLanguageFilter=31
+```
+
+Bitmask controlling which CJK charset probers are active in the uchardet encoding detector:
+
+| Bit | Value | Charset group |
+|---|---|---|
+| 0 | `0x01` / 1 | Chinese Simplified (GB18030) |
+| 1 | `0x02` / 2 | Chinese Traditional (Big5, EUC-TW) |
+| 2 | `0x04` / 4 | Japanese (Shift\_JIS, EUC-JP) |
+| 3 | `0x08` / 8 | Korean (EUC-KR) |
+| 4 | `0x10` / 16 | Non-CJK (single-byte encodings) |
+
+Common combined values:
+
+| Value | Effect |
+|---|---|
+| `31` | All probers active (default) |
+| `27` | Exclude Japanese (fixes GB18030 misdetected as EUC-JP) |
+| `17` | Chinese Simplified + Non-CJK only |
+| `3` | Chinese only (simplified + traditional) |
+
+</Accordion>
+
+</AccordionGroup>

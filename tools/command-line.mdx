@@ -1,0 +1,154 @@
+---
+title: "Command line"
+description: "Notepad3 accepts a rich set of command-line options for controlling encoding, line endings, window behavior, syntax scheme, and more."
+---
+
+You can launch Notepad3 from a terminal, script, or shell integration and pass options to control how it opens a file. This is useful for build systems, launchers, and custom workflows.
+
+## Usage
+
+```text
+Notepad3 [/?] [...[Encoding]] [...[Line ending mode]] [/e] [/g] [/m] [/l]
+          [/q] [/s] [/d] [/h] [/x] [/c] [/b] [/n] [/r | [/p] [/t] [/i] [/o]]
+          [/f] [/u] [/v] [/vd] [/y] [/z] [[drive:][path]filename[...]]
+```
+
+### File argument modes
+
+| Mode | Behavior |
+|------|----------|
+| _(default)_ | The file must be the last argument; spaces in the path are not quoted |
+| `+` | Accept multiple file arguments with quoted spaces |
+| `-` | Accept a single file argument without quoted spaces |
+
+## Options
+
+### General
+
+| Option | Description |
+|--------|-------------|
+| `/?` | Display the command-line help message |
+| `/u` | Launch with elevated (administrator) privileges |
+| `/y` | Search the environment `PATH` when a relative filename is given |
+| `/z` | Skip the next argument (useful for registry-based Notepad replacement) |
+
+### Encoding
+
+| Option | Description |
+|--------|-------------|
+| `/ansi` | Open or create the file with ANSI encoding |
+| `/unicode` | Open or create the file with UTF-16 LE encoding |
+| `/unicodebe` | Open or create the file with UTF-16 BE encoding |
+| `/utf8` | Open or create the file with UTF-8 encoding (no BOM) |
+| `/utf8sig` | Open or create the file with UTF-8 encoding and BOM |
+| `/e` | Specify the source encoding when opening an existing file |
+
+### Line endings
+
+| Option | Description |
+|--------|-------------|
+| `/crlf` | Set line ending mode to CRLF (Windows) |
+| `/cr` | Set line ending mode to CR (classic Mac) |
+| `/lf` | Set line ending mode to LF (Unix) |
+
+### Navigation
+
+| Option | Description |
+|--------|-------------|
+| `/g` | Jump to the specified position; use `/g -1` to go to end of file |
+| `/m` | Match and scroll to the specified text; `/m-` matches last occurrence, `/mr` uses regex, `/mb` uses backslash escapes |
+
+### File behavior
+
+| Option | Description |
+|--------|-------------|
+| `/l` | Auto-reload the file when it is modified externally |
+| `/q` | Force creation of a new file without a confirmation prompt |
+
+### Syntax scheme
+
+| Option | Description |
+|--------|-------------|
+| `/s` | Select the specified syntax scheme by name |
+| `/d` | Select the default text scheme |
+| `/h` | Select the Web Source Code scheme |
+| `/x` | Select the XML Document scheme |
+
+### Clipboard
+
+| Option | Description |
+|--------|-------------|
+| `/c` | Open a new window and paste the current clipboard contents |
+| `/b` | Open a new paste board to collect clipboard entries |
+
+### Window behavior
+
+| Option | Description |
+|--------|-------------|
+| `/n` | Always open a new window; use `/ns` to also enforce single-file instance mode |
+| `/r` | Reuse an existing window; use `/rs` to enforce single-file instance mode |
+| `/p` | Set window position and size; see formats below |
+| `/t` | Set the window title |
+| `/i` | Start minimized to the system tray |
+| `/o` | Keep the window always on top |
+
+`/p` accepts several formats:
+
+```text
+/p0              Restore default position
+/ps              Use the saved (sticky) position
+/pf              Full-screen position
+/pl,t,r,b,m     Left, top, right, bottom, maximized (integers)
+/p <left>,<top>,<width>,<height>,<max>
+```
+
+### INI file
+
+| Option | Description |
+|--------|-------------|
+| `/f` | Specify a custom INI file path |
+| `/f0` | Run without an INI file (all defaults, nothing saved) |
+
+### Printing
+
+| Option | Description |
+|--------|-------------|
+| `/v` | Print the file immediately and exit |
+| `/vd` | Print the file and show the printer dialog before printing |
+
+## Examples
+
+Open `Test.txt` with UTF-8 BOM encoding and CRLF line endings:
+
+```text
+Notepad3 /utf8sig /crlf d:\temp\Test.txt
+```
+
+Print `Test.txt` immediately without opening the editor window:
+
+```text
+Notepad3 /v d:\temp\Test.txt
+```
+
+<Tip>
+  Use `/f` to point Notepad3 at a specific INI file, which lets you run multiple independent configurations side by side — for example, a work profile and a personal profile.
+
+  ```text
+  Notepad3 /f C:\Users\me\work-settings.ini myfile.txt
+  ```
+</Tip>
+
+<Note>
+  `/n` always opens a new window regardless of the **SingleFileInstance** setting. Use this when launching from a script or external tool and you want each invocation to get its own window.
+</Note>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Configuration overview" icon="gear" href="/configuration/overview">
+    Understand the INI file structure and settings sections
+  </Card>
+  <Card title="File handling" icon="file" href="/features/file-handling">
+    Encoding detection, file change monitoring, and portable design
+  </Card>
+</CardGroup>

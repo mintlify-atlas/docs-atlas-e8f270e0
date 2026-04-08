@@ -1,0 +1,173 @@
+---
+title: "Building from Source"
+description: "How to build Notepad3 from source using Visual Studio 2022, including prerequisites, version generation, platform-specific build commands, and CI configuration."
+---
+
+## Prerequisites
+
+Before building Notepad3, ensure you have the following tools installed:
+
+<CardGroup cols={2}>
+  <Card title="Visual Studio 2022" icon="code">
+    Required with the **v143 toolset** (MSVC). Community Edition is sufficient. Install the **Desktop development with C++** workload.
+  </Card>
+  <Card title="Windows SDK" icon="windows">
+    Installed automatically with the Visual Studio C++ workload. Notepad3 targets Windows 8.1 through Windows 11.
+  </Card>
+  <Card title="NuGet CLI" icon="package">
+    Used to restore packages before the first build. Download from [nuget.org](https://www.nuget.org/downloads) and add to your `PATH`.
+  </Card>
+  <Card title="PowerShell" icon="terminal">
+    Required to run `Version.ps1` and the build scripts in `Build\scripts\`. Included with Windows 10/11.
+  </Card>
+</CardGroup>
+
+## Build steps
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/rizonesoft/Notepad3.git
+    cd Notepad3
+    ```
+  </Step>
+
+  <Step title="Generate version headers">
+    Run `Version.ps1` before your first build. This script generates `src\VersionEx.h` from the templates in the `Versions\` directory.
+
+    ```powershell
+    .\Version.ps1
+    ```
+
+    The version format is `Major.YY.Mdd.Build` — for example, `7.26.412.1` represents major version 7, year 2026, month 4, day 12, build 1. The build number is persisted in `Versions\build.txt` and increments automatically.
+
+    <Warning>
+      Skipping this step will cause the build to fail or produce a binary with incorrect version information.
+    </Warning>
+  </Step>
+
+  <Step title="Restore NuGet packages">
+    This is required once before the first build (or after cleaning):
+
+    ```powershell
+    nuget restore Notepad3.sln
+    ```
+  </Step>
+
+  <Step title="Build for your target platform">
+    Use the platform-specific build scripts in the `Build\` directory:
+
+    <CodeGroup>
+
+    ```cmd x64 (64-bit)
+    Build\Build_x64.cmd Release
+    ```
+
+    ```cmd Win32 (32-bit)
+    Build\Build_Win32.cmd Release
+    ```
+
+    ```cmd ARM64
+    Build\Build_ARM64.cmd Release
+    ```
+
+    ```cmd x64 with AVX2
+    Build\Build_x64_AVX2.cmd Release
+    ```
+
+    </CodeGroup>
+
+    To build all four platforms at once:
+
+    ```cmd
+    Build\BuildAll.cmd Release
+    ```
+
+    <Tip>
+      Omit the `Release` argument to use the default configuration, which is also Release. Pass `Debug` explicitly to build a debug binary.
+    </Tip>
+  </Step>
+
+  <Step title="(Optional) Build with MSBuild directly">
+    The CI pipeline uses MSBuild directly, which you can also invoke from a Visual Studio Developer Command Prompt:
+
+    ```cmd
+    msbuild Notepad3.sln /m /p:Configuration=Release /p:Platform=x64
+    ```
+
+    The `/m` flag enables parallel builds. Valid `Platform` values are `Win32`, `x64`, `x64_AVX2`, and `ARM64`.
+  </Step>
+</Steps>
+
+## Cleaning the output
+
+To remove all build artifacts and start fresh:
+
+```cmd
+Build\Clean.cmd
+```
+
+## Debug vs Release
+
+<Tabs>
+  <Tab title="Release">
+    - Optimizations enabled
+    - No debug symbols embedded in the binary
+    - Smaller binary size
+    - Use for distribution and testing
+
+    ```cmd
+    Build\Build_x64.cmd Release
+    ```
+  </Tab>
+  <Tab title="Debug">
+    - Optimizations disabled
+    - Full debug symbols
+    - Enables assertion checks and additional diagnostics
+    - Use for development and debugging
+
+    ```cmd
+    Build\Build_x64.cmd Debug
+    ```
+  </Tab>
+</Tabs>
+
+## Versioning
+
+The version format is `Major.YY.Mdd.Build`:
+
+| Component | Meaning | Example |
+|-----------|---------|---------|
+| `Major` | Major release number | `7` |
+| `YY` | Two-digit year | `26` (2026) |
+| `M` | Month (1–12) | `4` (April) |
+| `dd` | Zero-padded day | `12` |
+| `Build` | Incremental build counter | `1` |
+
+The build counter is stored in `Versions\build.txt` and is incremented each time `Version.ps1` runs. Generated output goes to `src\VersionEx.h`.
+
+## Testing
+
+After a successful build, run the test scripts from the `test\` directory:
+
+```cmd
+cd test
+TestFileVersion.cmd
+```
+
+This verifies that the built binary's version information matches the generated headers.
+
+For GUI-level tests (requires [AutoHotkey](https://www.autohotkey.com/) to be installed):
+
+```cmd
+cd test
+TestAhkNotepad3.cmd
+```
+
+## Continuous integration
+
+GitHub Actions runs the full build matrix on every push and pull request to `master`. The workflow is defined in `.github/workflows/build.yml` and builds all four platforms — Win32, x64, x64\_AVX2, and ARM64 — in Release mode on `windows-2022` runners.
+
+<Info>
+  All four platform builds must pass before a pull request can be merged. Check the CI status on the [GitHub Actions tab](https://github.com/rizonesoft/Notepad3/actions) if your PR build fails.
+</Info>

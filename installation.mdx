@@ -1,0 +1,82 @@
+---
+title: "Installation"
+description: "Download Notepad3, choose your architecture, extract the ZIP, and run Notepad3.exe — no installer required."
+---
+
+Notepad3 is fully portable. There is no installer to run. Download the ZIP for your architecture, extract it, and launch `Notepad3.exe`.
+
+## System requirements
+
+| Requirement | Details |
+|-------------|---------|
+| **Operating system** | Windows 8.1, 10, or 11 |
+| **Architectures** | x86 (Win32), x64, x64 AVX2, ARM64 |
+| **Disk space** | Minimal — no system-wide installation |
+| **Privileges** | Standard user — no administrator rights needed |
+
+## Download options
+
+| Channel | Link | Description |
+|---------|------|-------------|
+| **Stable release** | [rizonesoft.com/downloads/notepad3](https://rizonesoft.com/downloads/notepad3/) | Latest stable build recommended for most users |
+| **GitHub releases** | [github.com/rizonesoft/Notepad3/releases](https://github.com/rizonesoft/Notepad3/releases) | All releases including stable and pre-release |
+| **Nightly builds** | [Pre-releases on GitHub](https://github.com/rizonesoft/Notepad3/releases) | Latest development builds, may be unstable |
+
+### Choosing an architecture
+
+Download the ZIP that matches your system:
+
+| Build | Use when |
+|-------|----------|
+| **x64** | 64-bit Windows (most modern PCs) |
+| **x64 AVX2** | 64-bit Windows with a modern CPU supporting AVX2 instructions (faster on compatible hardware) |
+| **x86 (Win32)** | 32-bit Windows |
+| **ARM64** | Windows on ARM devices (e.g. Surface Pro X, Snapdragon laptops) |
+
+## Installation steps
+
+<Steps>
+  <Step title="Download the ZIP">
+    Visit [rizonesoft.com/downloads/notepad3](https://rizonesoft.com/downloads/notepad3/) and download the ZIP for your architecture.
+  </Step>
+  <Step title="Extract the archive">
+    Right-click the ZIP file and select **Extract All**, or use any archive tool. Extract to any folder — your desktop, a USB drive, or a dedicated folder like `C:\Tools\Notepad3\`.
+  </Step>
+  <Step title="Run Notepad3.exe">
+    Open the extracted folder and double-click `Notepad3.exe`. Notepad3 launches immediately with no setup required.
+  </Step>
+  <Step title="Save your settings (optional)">
+    On first launch, Notepad3 runs with default settings. To save your settings, press **F7** (Save Settings Now). This creates `Notepad3.ini` in the same folder as the executable.
+  </Step>
+</Steps>
+
+## Portable design
+
+<Note>
+Notepad3 stores all settings in `Notepad3.ini` alongside `Notepad3.exe`. There is no registry usage and no files written outside the program folder. You can run it from a USB drive and carry your settings with you.
+</Note>
+
+Settings are organized into sections in the INI file:
+
+| Section | Contents |
+|---------|----------|
+| `[Settings]` | UI settings managed through Menu → Settings |
+| `[Settings2]` | Advanced settings edited manually; most require a restart |
+| `[Statusbar Settings]` | Status bar field layout, order, and width |
+| `[Toolbar Labels]` | Function names displayed next to toolbar icons |
+
+Press **Ctrl+F7** to open `Notepad3.ini` directly in the editor. See the [configuration overview](/configuration/overview) for the full reference.
+
+## Replacing Windows Notepad
+
+Notepad3 can be configured to replace the built-in Windows Notepad system-wide. This requires additional steps depending on your Windows version.
+
+For instructions, see the official guide at [rizonesoft.com/documents/notepad3/](https://rizonesoft.com/documents/notepad3/).
+
+<Warning>
+Replacing Windows Notepad affects system components that rely on Notepad. Follow the official instructions carefully and ensure you can reverse the change if needed.
+</Warning>
+
+## Next steps
+
+Once Notepad3 is running, head to the [quickstart](/quickstart) to open your first file and learn the essential keyboard shortcuts.

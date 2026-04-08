@@ -1,0 +1,66 @@
+---
+title: "Configuration Overview"
+description: "Learn how Notepad3 stores settings in a portable INI file and understand the four main configuration sections."
+---
+
+Notepad3 stores all its settings in a portable INI file (`Notepad3.ini`) located in the same directory as `Notepad3.exe`. There is no registry usage — every preference lives in this single file, making Notepad3 fully portable.
+
+## Opening the INI file
+
+Press **Ctrl+F7** to open `Notepad3.ini` directly in the editor, or navigate to **Menu → Settings → Open INI File**.
+
+## No auto-creation
+
+Notepad3 does not create the INI file automatically. When no `Notepad3.ini` exists, the application runs entirely on built-in defaults. To create the file and persist your current settings, press **F7** (or **Menu → File → Save Settings Now**).
+
+<Tip>
+  Make your preferred changes through the UI first, then press **F7** to write them to disk. Notepad3 will create the file if it does not yet exist.
+</Tip>
+
+## The four main INI sections
+
+| Section | Purpose |
+|---|---|
+| `[Notepad3]` | INI redirect — can point to a different settings file path |
+| `[Settings]` | UI-managed settings (Menu → Settings) |
+| `[Settings2]` | Advanced settings — manual edits only, most require a restart |
+| `[Statusbar Settings]` | Status bar field layout, order, and widths |
+
+<Note>
+  Most `[Settings]` changes take effect immediately. Most `[Settings2]` changes require restarting Notepad3 before they apply.
+</Note>
+
+## INI redirect feature
+
+The `[Notepad3]` section can redirect the active settings file to any other path. This is useful when a non-elevated user cannot write to the Notepad3 program directory:
+
+```ini
+[Notepad3]
+Notepad3.ini=%APPDATA%\Rizonesoft\Notepad3\Notepad3.ini
+```
+
+You can also use per-user paths:
+
+```ini
+[Notepad3]
+Notepad3.ini=%WINDIR%\Notepad3-%USERNAME%.ini
+```
+
+Up to two levels of redirection are followed. The redirect target is created automatically if it does not exist.
+
+## Explore configuration topics
+
+<CardGroup cols={2}>
+  <Card title="Settings" icon="sliders" href="/configuration/settings">
+    UI-managed settings in the `[Settings]` section, including toolbar labels and window position.
+  </Card>
+  <Card title="Advanced Settings" icon="gear" href="/configuration/advanced-settings">
+    Manual-edit options in `[Settings2]` for localization, editing behavior, auto-completion, fonts, and more.
+  </Card>
+  <Card title="Status Bar" icon="chart-bar" href="/configuration/statusbar">
+    Configure the 16 status bar fields: which are visible, their order, prefixes, and widths.
+  </Card>
+  <Card title="Themes and Color Schemes" icon="palette" href="/configuration/themes">
+    Built-in toolbar icon theme variants and syntax color scheme customization.
+  </Card>
+</CardGroup>

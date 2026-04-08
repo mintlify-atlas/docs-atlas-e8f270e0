@@ -1,0 +1,90 @@
+---
+title: "Search in Files (grepWinNP3)"
+description: "grepWinNP3 is an integrated search-and-replace tool with PCRE2 regex support for searching across multiple files and directories."
+---
+
+grepWinNP3 is a powerful search-and-replace utility bundled with Notepad3. It lets you search across entire directory trees, perform batch replacements, and use full PCRE2 regular expressions — all from a dedicated window that opens in context with your current file.
+
+## Launching grepWinNP3
+
+<Tabs>
+  <Tab title="Keyboard shortcut">
+    Press **Ctrl+Shift+F** from anywhere in Notepad3.
+  </Tab>
+  <Tab title="File menu">
+    Go to **File → Launch → Search in Files**.
+  </Tab>
+  <Tab title="Edit menu">
+    Go to **Edit → Search → Search in Files**.
+  </Tab>
+</Tabs>
+
+grepWinNP3 opens with the search path pre-populated based on the directory of the currently open file.
+
+## What you can do with grepWinNP3
+
+<CardGroup cols={2}>
+  <Card title="Search across files" icon="magnifying-glass">
+    Find text or regex patterns across all files in a directory tree, with results grouped by file and line
+  </Card>
+  <Card title="Batch replace" icon="arrow-right-arrow-left">
+    Replace text or regex matches across multiple files at once, with a preview before committing changes
+  </Card>
+  <Card title="PCRE2 regex" icon="code">
+    Use full PCRE2 regular expression syntax — the same engine used in Notepad3's own Find and Replace
+  </Card>
+  <Card title="File filters" icon="filter">
+    Restrict searches to specific file types, sizes, or date ranges using include and exclude patterns
+  </Card>
+</CardGroup>
+
+## Configuration
+
+grepWinNP3 is configured through the `grepWin.exe` key in the `[Settings2]` section of `Notepad3.ini`. The default value is `grepWinNP3.exe`.
+
+```ini
+[Settings2]
+grepWin.exe=grepWinNP3.exe
+```
+
+You can point this setting to any compatible `grepWin` executable. Press **Ctrl+F7** in Notepad3 to open `Notepad3.ini` and edit the value directly.
+
+## PCRE2 regex support
+
+grepWinNP3 uses PCRE2 for its regex engine, which is the same engine built into Notepad3's Find and Replace. This means patterns you write in one tool work identically in the other.
+
+Supported features include:
+
+- Named and numbered capture groups (`(?P<name>...)`, `\1`–`\9`)
+- Lookaheads and lookbehinds (`(?=...)`, `(?<!...)`)
+- Non-greedy quantifiers (`*?`, `+?`)
+- Unicode property escapes (`\p{L}`, `\p{Nd}`)
+- Mode modifiers (`(?i)` for case-insensitive, `(?s)` for single-line)
+
+## Use cases
+
+<AccordionGroup>
+  <Accordion title="Find all TODO comments in a project">
+    Set the search path to your project root, enter `TODO|FIXME|HACK` as the search pattern with regex enabled, and restrict to source file extensions. Results show every match with its file path and line number.
+  </Accordion>
+  <Accordion title="Rename a function or variable across many files">
+    Use the replace feature with a regex pattern to rename identifiers, update import paths, or change configuration keys across an entire codebase.
+  </Accordion>
+  <Accordion title="Search only specific file types">
+    Use the file filter field (e.g. `*.py;*.pyw`) to limit results to the files you care about. Combine with an exclude pattern to skip generated files or directories like `node_modules`.
+  </Accordion>
+  <Accordion title="Find files modified recently">
+    Filter by date range to locate files changed within the last day or week, useful for auditing recent edits in a large project.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="MiniPath File Browser" icon="folder-open" href="/tools/minipath">
+    Lightweight file browser that snaps to the Notepad3 window
+  </Card>
+  <Card title="Find and Replace" icon="magnifying-glass" href="/features/search-and-replace">
+    In-editor search and replace with PCRE2 regex
+  </Card>
+</CardGroup>

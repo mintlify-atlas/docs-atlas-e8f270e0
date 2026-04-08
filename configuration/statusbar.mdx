@@ -1,0 +1,141 @@
+---
+title: "Status Bar"
+description: "Configure the 16 status bar fields in Notepad3: which fields are visible, their order, prefix and postfix labels, and relative widths."
+---
+
+The Notepad3 status bar has 16 configurable fields that display information about the current document, caret position, encoding, and more. All status bar settings live in the `[Statusbar Settings]` section of `Notepad3.ini`.
+
+Press **Ctrl+F7** to open the INI file and edit these settings directly.
+
+---
+
+## Section IDs and their content
+
+Each field has a numeric ID (0–15):
+
+| ID | Default prefix | Content |
+|---|---|---|
+| 0 | `Ln` | Line number / total lines |
+| 1 | `Col` | Column number / long-line limit |
+| 2 | `Sel` | Selected characters |
+| 3 | `Sb` | Selected bytes (UTF-8) |
+| 4 | `SLn` | Selected lines |
+| 5 | `Occ` | Marked occurrences count |
+| 6 | _(none)_ | File size (UTF-8 mode) |
+| 7 | _(none)_ | Encoding — double-click to open Encoding dialog |
+| 8 | _(none)_ | EOL mode — click to toggle CR+LF / LF / CR |
+| 9 | _(none)_ | INS/OVR mode toggle |
+| 10 | _(none)_ | STD/2ND text mode toggle |
+| 11 | _(none)_ | Current scheme — double-click to open scheme selector |
+| 12 | `Ch` | Character count from line start |
+| 13 | `Repl` | Replaced occurrences |
+| 14 | `Eval` | TinyExpr evaluation result |
+| 15 | `U+` | Unicode code point (UTF-16) at caret |
+
+---
+
+## `VisibleSections`
+
+```ini
+VisibleSections=0 1 15 14 2 4 5 6 7 8 9 10 11
+```
+
+Space-separated list of section IDs that defines which fields are displayed and in what order. Sections not listed here are hidden.
+
+To show only line, column, encoding, and EOL:
+
+```ini
+VisibleSections=0 1 7 8
+```
+
+---
+
+## `SectionPrefixes`
+
+```ini
+SectionPrefixes=Ln  ,Col  ,Sel  ,Sb  ,SLn  ,Occ  ,,,,,,,Ch  ,Repl  ,Eval  ,U+,
+```
+
+Comma-separated list of prefix labels for all 16 sections (in ID order, 0–15). Spaces in prefix strings are significant — they add padding between the label and the value.
+
+To remove the `Ln` prefix from section 0, leave the first entry empty:
+
+```ini
+SectionPrefixes=,Col  ,Sel  ,Sb  ,SLn  ,Occ  ,,,,,,,Ch  ,Repl  ,Eval  ,U+,
+```
+
+<Note>
+  The list always has 16 comma-separated entries, one for each section ID, regardless of which sections are visible.
+</Note>
+
+---
+
+## `SectionPostfixes`
+
+```ini
+SectionPostfixes=,,,,,,,,,,,,,,,,
+```
+
+Comma-separated list of postfix strings appended after each field's value. Like prefixes, there are always 16 entries. All are empty by default.
+
+---
+
+## `SectionWidthSpecs`
+
+```ini
+SectionWidthSpecs=30 20 20 20 20 20 20 0 0 0 0 0 0 0 20 24
+```
+
+Space-separated list of 16 width values (one per section ID, 0–15):
+
+| Value | Meaning |
+|---|---|
+| Positive integer | Relative width (proportional to other positive values) |
+| `0` | Auto-fit to content |
+| Negative integer | Fixed pixel width (text is truncated if too long) |
+
+---
+
+## `ZeroBasedColumnIndex`
+
+```ini
+ZeroBasedColumnIndex=0
+```
+
+Set to `1` to start column counting at 0 instead of 1 (affects section ID 1).
+
+---
+
+## `ZeroBasedCharacterCount`
+
+```ini
+ZeroBasedCharacterCount=0
+```
+
+Set to `1` to start character counting at 0 instead of 1 (affects section ID 12).
+
+---
+
+## TinyExpr evaluator (section 14)
+
+Section 14 (`Eval`) evaluates the selected text as a mathematical expression in real time using the [TinyExpr](https://github.com/codeplea/tinyexpr) library. The result is displayed live in the status bar as you select or type an expression.
+
+Example: select `2+2*3` in the editor and section 14 displays `8`.
+
+Supported operations include standard arithmetic (`+`, `-`, `*`, `/`), powers (`^`), and common math functions (`sin`, `cos`, `sqrt`, `log`, etc.).
+
+---
+
+## Example customization
+
+The following configuration shows only line, column, Unicode code point, TinyExpr result, selected characters, selected lines, occurrences, file size, encoding, EOL, and scheme — in that order:
+
+```ini
+[Statusbar Settings]
+VisibleSections=0 1 15 14 2 4 5 6 7 8 11
+SectionPrefixes=Ln ,Col ,Sel ,Sb ,SLn ,Occ ,,,,,,,Ch ,Repl ,= ,U+ ,
+SectionPostfixes=,,,,,,,,,,,,,,,,
+SectionWidthSpecs=25 20 20 20 20 20 20 0 0 0 0 0 0 0 20 20
+ZeroBasedColumnIndex=0
+ZeroBasedCharacterCount=0
+```

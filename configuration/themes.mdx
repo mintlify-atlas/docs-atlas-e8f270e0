@@ -1,0 +1,119 @@
+---
+title: "Themes and Color Schemes"
+description: "Customize Notepad3's look with built-in toolbar icon theme variants and fully configurable syntax color schemes."
+---
+
+Notepad3 supports two independent layers of visual customization: **toolbar icon themes** (the appearance of toolbar buttons) and **syntax color schemes** (text colors and styles for each language).
+
+---
+
+## Syntax color schemes
+
+### Accessing schemes
+
+| Action | Shortcut |
+|---|---|
+| Select syntax scheme | **F12** |
+| Customize current scheme | **Ctrl+F12** |
+| Set global default font | **Alt+F12** |
+| Set current scheme's font | **Ctrl+Alt+F12** |
+| Open 2nd Common Base scheme editor | **Shift+F12** |
+
+### Selecting a scheme
+
+Press **F12** to open the scheme selector. The list shows all available syntax schemes. Double-clicking the scheme name in the status bar (section 11) also opens this selector.
+
+### Customizing a scheme
+
+<Steps>
+  <Step title="Select the scheme">
+    Press **F12** and choose the scheme you want to modify.
+  </Step>
+  <Step title="Open the scheme editor">
+    Press **Ctrl+F12** to open the Customize Schemes dialog for the currently active scheme.
+  </Step>
+  <Step title="Adjust colors and fonts">
+    Change foreground color, background color, font name, size, and style (bold, italic, underline) for each token type in the scheme.
+  </Step>
+  <Step title="Save settings">
+    Press **F7** or navigate to **Menu → File → Save Settings Now** to persist your changes.
+  </Step>
+</Steps>
+
+### Forcing a scheme via Emacs file variables
+
+You can embed a file variable in the first or last 512 bytes of a file to force Notepad3 to apply a specific scheme when the file is opened:
+
+```python
+# -*- mode: python; -*-
+```
+
+Or in a comment block:
+
+```text
+// mode: javascript;
+```
+
+The `mode:` value can be a scheme name or a file extension. This requires `NoFileVariables=0` (the default) in `[Settings2]`. See [Advanced Settings](/configuration/advanced-settings) for the full list of supported Emacs file variables.
+
+### Common Base and 2nd Common Base
+
+The **Common Base** scheme defines the default font and colors used as the starting point for all other schemes. Press **Alt+F12** to set the global default font.
+
+The **2nd Common Base** scheme provides an alternative base. Press **Shift+F12** to open its editor.
+
+---
+
+## Dark mode colors
+
+Dark mode affects the application chrome (toolbar, status bar, menu, dialogs). The three colors are configurable in `[Settings2]`:
+
+```ini
+[Settings2]
+DarkModeBkgColor=0x1F1F1F
+DarkModeBtnFaceColor=0x333333
+DarkModeTxtColor=0xEFEFEF
+```
+
+| Setting | Default | Description |
+|---|---|---|
+| `DarkModeBkgColor` | `0x1F1F1F` | Background color for dark mode |
+| `DarkModeBtnFaceColor` | `0x333333` | Button face color for dark mode |
+| `DarkModeTxtColor` | `0xEFEFEF` | Text color for dark mode |
+
+Values are hex RGB. Dark mode for the editor text area uses the colors defined in the active syntax scheme.
+
+<Note>
+  These settings require restarting Notepad3 to take effect. See [Advanced Settings](/configuration/advanced-settings) for more `[Settings2]` options.
+</Note>
+
+---
+
+## Built-in toolbar icon themes
+
+Notepad3 ships with five toolbar icon theme variants in the `themes/` directory. Each theme provides bitmap files (`Toolbar.bmp`, `ToolbarHot.bmp`, `ToolbarDisabled.bmp`) at one or more icon sizes.
+
+| Theme | Available sizes | Description |
+|---|---|---|
+| `b&w` | 16px, 24px | Black and white monochrome icons |
+| `c6248` | 16px, 24px | Color icon set (62×48 palette) |
+| `Flat` | 48px | Flat design icons |
+| `professional` | 32px | Professional style icons |
+| `std_scaled` | 16px, 24px, 48px | Standard icons with multiple scale sizes |
+
+### Applying a toolbar icon theme
+
+Point the `[Toolbar Images]` section in `Notepad3.ini` to the bitmap files in the theme directory you want:
+
+```ini
+[Toolbar Images]
+BitmapDefault=themes\std_scaled\24\Toolbar.bmp
+BitmapHot=themes\std_scaled\24\ToolbarHot.bmp
+BitmapDisabled=themes\std_scaled\24\ToolbarDisabled.bmp
+```
+
+Paths can be relative to the Notepad3 program directory or absolute. Only `BitmapDefault` is required; `BitmapHot` and `BitmapDisabled` are optional.
+
+<Tip>
+  Choose the icon size that best matches your display scaling. For 100% DPI use 16px or 24px; for 150%+ DPI use 48px or rely on the `std_scaled` theme which provides all three sizes.
+</Tip>

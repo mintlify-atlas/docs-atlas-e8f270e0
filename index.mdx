@@ -1,97 +1,72 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Notepad3 Documentation"
+description: "A fast, lightweight, Scintilla-based text editor for Windows with syntax highlighting for 55+ languages."
 ---
 
-## Setting up
+Notepad3 is a free, open-source text editor built on the [Scintilla](https://www.scintilla.org/) editing component. It delivers professional-grade editing features in a small, portable package — no installation required.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Get Started" icon="rocket" href="/introduction">
+    Learn what Notepad3 is and how to download and run it on Windows
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Installation" icon="download" href="/installation">
+    Download Notepad3 and set it up as your default text editor
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Configuration" icon="gear" href="/configuration/overview">
+    Customize Notepad3 using the portable INI settings file
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Keyboard Shortcuts" icon="keyboard" href="/reference/keyboard-shortcuts">
+    Master the full keyboard shortcut reference for fast editing
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What makes Notepad3 different
 
-Everything you need to create world-class documentation.
+Notepad3 combines the simplicity of Windows Notepad with the power of a professional code editor. It starts instantly, uses minimal memory, and runs entirely from a single folder — perfect for USB drives and portable use.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={3}>
+  <Card title="55+ Languages" icon="code" href="/features/syntax-highlighting">
+    Syntax highlighting for Python, C/C++, JavaScript, Rust, Go, and many more
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="PCRE2 Regex" icon="magnifying-glass" href="/features/search-and-replace">
+    Full regular expression search and replace powered by PCRE2
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Portable" icon="box" href="/installation">
+    No installation needed — runs from any folder or USB drive
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Encryption" icon="lock" href="/tools/encryption">
+    AES-256 file encryption built directly into the editor
   </Card>
-</Columns>
+  <Card title="Dark Mode" icon="moon" href="/features/user-interface">
+    Native Windows dark mode support with customizable colors
+  </Card>
+  <Card title="MiniPath" icon="folder-open" href="/tools/minipath">
+    Integrated file browser panel for fast file navigation
+  </Card>
+</CardGroup>
 
-## Need inspiration?
+## Quick start
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Steps>
+  <Step title="Download Notepad3">
+    Visit [rizonesoft.com/downloads/notepad3](https://rizonesoft.com/downloads/notepad3/) and download the latest release for your architecture (x86, x64, ARM64).
+  </Step>
+  <Step title="Extract and run">
+    Extract the ZIP archive to any folder. Double-click `Notepad3.exe` to launch — no installer needed.
+  </Step>
+  <Step title="Open your first file">
+    Press **Ctrl+O** to open a file, or drag and drop it onto the editor window. Notepad3 automatically detects the language and applies syntax highlighting.
+  </Step>
+  <Step title="Customize your setup">
+    Press **Ctrl+F7** to open `Notepad3.ini` and customize your settings, or go to **Menu → Settings** for the graphical options.
+  </Step>
+</Steps>
+
+## System requirements
+
+| Requirement | Details |
+|-------------|---------|
+| **OS** | Windows 8.1, 10, or 11 |
+| **Architectures** | x86 (Win32), x64, x64 AVX2, ARM64 |
+| **Installation** | Not required — fully portable |
+| **License** | BSD 3-Clause (free and open source) |

@@ -1,0 +1,164 @@
+---
+title: "Architecture"
+description: "An overview of the Notepad3 codebase: its Win32/C/C++ foundation, core modules, window hierarchy, global state, vendored dependencies, and key patterns for working with Scintilla."
+---
+
+## Overview
+
+Notepad3 is a **Windows-only Win32 desktop application** written in C/C++. It is built on two core libraries:
+
+- **Scintilla** (v5.5.8) — the editing component, responsible for rendering, input handling, and the document model
+- **Lexilla** (v5.4.6) — the syntax highlighting library, providing language-specific lexers
+
+Both are vendored directly into the repository and carry Notepad3-specific patches in their respective `np3_patches\` directories.
+
+## Core modules
+
+All primary source files live in `src\`:
+
+| File | Purpose |
+|------|---------|
+| `Notepad3.c` / `Notepad3.h` | Entry point (`wWinMain`), main window procedure (`MainWndProc`), global state structs (`Globals`, `Settings`, `Settings2`, `Flags`, `Paths`) |
+| `Edit.c` / `Edit.h` | Text manipulation: find/replace (PCRE2 regex), encoding conversion, clipboard, indentation, sorting, bookmarks, folding, auto-complete |
+| `Styles.c` / `Styles.h` | Scintilla styling, lexer selection, theme management, margin configuration |
+| `Dialogs.c` / `Dialogs.h` | All dialog boxes, DPI-aware UI interactions, window placement |
+| `Config/Config.cpp` / `Config.h` | INI file management, settings loading/saving, MRU list |
+| `Encoding.c` / `Encoding.h` | Encoding detection and conversion (integrates uchardet) |
+| `SciCall.h` | Type-safe inline wrappers for Scintilla direct function calls (avoids `SendMessage` overhead) |
+| `DynStrg.c` / `DynStrg.h` | Custom dynamic wide-string type (`HSTRINGW`) with automatic buffer management |
+| `PathLib.c` / `PathLib.h` | Path manipulation via opaque `HPATHL` handle |
+| `TypeDefs.h` | Core type definitions (`DocPos`, `DocLn`, `cpi_enc_t`), Windows version targeting, compiler macros |
+| `MuiLanguage.c` / `MuiLanguage.h` | Multi-language UI support, language DLL loading |
+
+## Window hierarchy
+
+The application has a flat window structure beneath the main window procedure:
+
+```
+MainWndProc (Notepad3.c)
+  +-- Scintilla Edit Control (hwndEdit / IDC_EDIT)
+  +-- Toolbar (via Rebar control)
+  +-- Status Bar (16 configurable fields)
+```
+
+`MainWndProc` is the central message handler. All toolbar commands, menu actions, keyboard shortcuts, and file notifications flow through it. The Scintilla control (`hwndEdit`) is an embedded child window that owns the document buffer and handles all editor-level input.
+
+## Global state
+
+Application state is centralized in global structs defined in `Notepad3.c`:
+
+| Struct | Contents |
+|--------|----------|
+| `Globals` | Runtime state — current file path, encoding, dirty flag, last Win32 error (`dwLastError`) |
+| `Settings` | User-facing settings from `[Settings]` in the INI file |
+| `Settings2` | Advanced settings from `[Settings2]`; most require a restart |
+| `Flags` | Command-line flags and launch-time overrides |
+| `Paths` | Key paths — `IniFile` (active writable INI), `IniFileDefault` (fallback) |
+
+<Note>
+  Always access state through these structs rather than adding new global variables. New `Settings2` parameters must also be documented as commented entries in `Build\Notepad3.ini`.
+</Note>
+
+## Vendored dependencies
+
+| Directory | Library | Version | Purpose |
+|-----------|---------|---------|---------|
+| `scintilla\` | Scintilla | 5.5.8 | Editor component |
+| `lexilla\` | Lexilla | 5.4.6 | Syntax highlighting |
+| `scintilla\pcre2\` | PCRE2 | 10.47 | Regex engine for find/replace |
+| `src\uchardet\` | uchardet | — | Mozilla encoding detection |
+| `src\tinyexpr\` / `src\tinyexprcpp\` | TinyExpr | — | Expression evaluator (status bar) |
+| `src\uthash\` | uthash | — | Hash table / dynamic array macros |
+| `src\crypto\` | Rijndael/SHA-256 | — | AES-256 encryption |
+
+## Scintilla interaction
+
+Always use the wrappers declared in `SciCall.h` rather than calling `SendMessage(hwnd, SCI_XXX, ...)` directly. The wrappers call Scintilla's direct function interface, bypassing the Windows message queue for better performance.
+
+### Wrapper macro naming
+
+Wrapper macros follow the pattern `DeclareSciCall{V|R}{0|01|1|2}`:
+
+| Part | Meaning |
+|------|---------|
+| `V` | Void return (returns raw `LRESULT`) |
+| `R` | Explicit return type |
+| `0` | No parameters |
+| `01` | One parameter via `lParam` only (`wParam = 0`) |
+| `1` | One parameter via `wParam` |
+| `2` | Two parameters (`wParam` + `lParam`) |
+
+The `msg` argument is the suffix after `SCI_` — for example, `UNDO` for `SCI_UNDO`.
+
+### Examples from `SciCall.h`
+
+```c
+DeclareSciCallV0(Undo, UNDO);                                            // SciCall_Undo()
+DeclareSciCallR0(GetTextLength, GETTEXTLENGTH, DocPos);                  // DocPos SciCall_GetTextLength()
+DeclareSciCallV1(SetTechnology, SETTECHNOLOGY, int, technology);         // SciCall_SetTechnology(int)
+DeclareSciCallR1(SupportsFeature, SUPPORTSFEATURE, bool, int, feature);  // bool SciCall_SupportsFeature(int)
+```
+
+<Warning>
+  Never add raw `SendMessage(hwnd, SCI_XXX, ...)` calls. If a wrapper does not exist for the Scintilla message you need, add it to `SciCall.h` following the pattern above.
+</Warning>
+
+## Type conventions
+
+Notepad3 defines its own types to avoid implicit narrowing and make intent explicit:
+
+| Type | Purpose |
+|------|---------|
+| `DocPos` | Scintilla document position (byte offset into the document buffer) |
+| `DocPosU` | Unsigned document position |
+| `DocLn` | Scintilla line number |
+| `cpi_enc_t` | Encoding identifier |
+| `HSTRINGW` | Opaque handle to a dynamic wide string (`DynStrg.h`) |
+| `HPATHL` | Opaque handle to a file-system path (`PathLib.h`) |
+
+Do not use raw `int` for positions or line numbers. `NOMINMAX` is defined globally — use `min()`/`max()` macros or typed equivalents rather than `std::min`/`std::max`.
+
+## PCRE2 regex engine
+
+PCRE2 10.47 is the regex engine for all find/replace operations. It replaced the previously archived Oniguruma library. The Scintilla integration lives in `scintilla\pcre2\scintilla\PCRE2RegExEngine.cxx`, compiled with `SCI_OWNREGEX` to override Scintilla's built-in regex.
+
+<AccordionGroup>
+  <Accordion title="Key PCRE2 components">
+    | Component | Purpose |
+    |-----------|---------|
+    | `PCRE2RegExEngine::FindText` | Scintilla regex search via `pcre2_match` |
+    | `PCRE2RegExEngine::SubstituteByPosition` | Regex replacement with group references |
+    | `PCRE2RegExEngine::convertReplExpr` | Normalizes replacement strings; converts `\1`–`\9` to `$1`–`$9` |
+    | `PCRE2RegExEngine::translateRegExpr` | Translates Scintilla extensions: `\<`/`\>` → lookarounds, `\uHHHH` → `\x{HHHH}` |
+    | `RegExFind` (exported C function) | Standalone find used by `EditURLDecode` in `Edit.c` |
+  </Accordion>
+  <Accordion title="Backreference syntax">
+    Both syntaxes are supported for backward compatibility:
+
+    - `$0`–`$99` and `\0`–`\9` — numbered group references
+    - `${name}` / `${+name}` — named group references
+    - Escape sequences: `\n`, `\t`, `\r`, `\\`, `\xHH`, `\uHHHH`
+  </Accordion>
+</AccordionGroup>
+
+## Dark mode
+
+Dark mode for Windows 10/11 is implemented in `src\DarkMode\` using **IAT (Import Address Table) hooks** for `uxtheme` and `user32`. This approach intercepts system theme calls without requiring official dark mode APIs, which were not publicly documented when the feature was added.
+
+## File I/O flow
+
+File operations are dispatched through two entry points in `Notepad3.c`, both of which delegate to `FileIO()` before calling the appropriate handler in `Edit.c`:
+
+```
+FileSave()  →  FileIO()  →  EditSaveFile()
+FileLoad()  →  FileIO()  →  EditLoadFile()
+```
+
+| Function | Location | Purpose |
+|----------|----------|---------|
+| `FileSave()` | `src\Notepad3.c` | Save dispatcher — handles Save, Save As, Save Copy |
+| `FileLoad()` | `src\Notepad3.c` | Load dispatcher |
+| `EditSaveFile()` | `src\Edit.c` | Actual file write; supports atomic save via temp file + `ReplaceFileW` |
+| `EditLoadFile()` | `src\Edit.c` | Actual file read |
+
+`EditSaveFile()` supports atomic save (write to a temp file then replace) controlled by `Settings2.AtomicFileSave`. File watching via `InstallFileWatching()` must be paused before a save and resumed afterward to avoid false change notifications.

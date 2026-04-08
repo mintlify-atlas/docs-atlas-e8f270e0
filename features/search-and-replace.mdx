@@ -1,0 +1,154 @@
+---
+title: "Search and Replace"
+description: "Find, replace, and search across files in Notepad3 using the PCRE2 regex engine, with support for named groups, backreferences, and grepWinNP3 integration."
+---
+
+Notepad3 provides a full-featured search and replace system powered by the [PCRE2](https://github.com/PCRE2Project/pcre2) regular expression engine (version 10.47). Basic text search, regex patterns, and multi-file search are all supported.
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+F` | Open Find dialog |
+| `Ctrl+H` | Open Replace dialog |
+| `F3` | Find next |
+| `Shift+F3` | Find previous |
+| `Ctrl+F3` | Find next occurrence of selected text |
+| `Ctrl+Shift+F3` | Find previous occurrence of selected text |
+| `Alt+F3` | Save the current find text for later reuse |
+| `F4` | Replace next |
+| `Ctrl+G` | Go to line number |
+| `Ctrl+Shift+F` | Search in files (opens grepWinNP3) |
+
+## PCRE2 regex engine
+
+The find and replace dialogs use [PCRE2](https://github.com/PCRE2Project/pcre2), a widely adopted, full-featured regular expression library that implements Perl-compatible regular expression syntax. PCRE2 supports named capture groups, lookaheads, lookbehinds, Unicode properties, and non-greedy quantifiers — far beyond what basic or extended POSIX regex provides.
+
+This means patterns you write for tools like Python, PHP, or grep (with `-P`) will generally work in Notepad3 without modification.
+
+## Regular expression syntax
+
+<AccordionGroup>
+  <Accordion title="Anchors and boundaries">
+    | Pattern | Matches |
+    |---|---|
+    | `.` | Any single character |
+    | `^` | Empty string immediately after a newline (start of line) |
+    | `$` | Empty string immediately before end of line |
+    | `\<` | Start of a word |
+    | `\>` | End of a word |
+    | `\b` | Word boundary |
+  </Accordion>
+  <Accordion title="Character classes">
+    | Pattern | Matches |
+    |---|---|
+    | `[...]` | Any character in the set. Example: `[abc]` matches `a`, `b`, or `c`. Ranges like `[a-z]` are supported. |
+    | `[^...]` | Any character not in the set. Example: `[^A-Za-z]` matches any non-alphabetic character. |
+    | `\d` | Any decimal digit |
+    | `\D` | Any character that is not a decimal digit |
+    | `\s` | Any whitespace character |
+    | `\S` | Any character that is not a whitespace character |
+    | `\w` | Any "word" character |
+    | `\W` | Any "non-word" character |
+  </Accordion>
+  <Accordion title="Escapes">
+    | Pattern | Matches |
+    |---|---|
+    | `\x` | Literal version of the special character `x`. Example: `\[` matches a literal `[`. |
+    | `\xHH` | Character with hexadecimal code `HH`. Example: `\x41` matches `A`. |
+  </Accordion>
+  <Accordion title="Quantifiers">
+    | Pattern | Matches |
+    |---|---|
+    | `?` | Preceding element 0 or 1 times |
+    | `*` | Preceding element 0 or more times. Example: `Sa*m` matches `Sm`, `Sam`, `Saam`, etc. |
+    | `+` | Preceding element 1 or more times. Example: `Sa+m` matches `Sam`, `Saam`, etc. |
+    | `*?` or `+?` | Non-greedy versions of `*` and `+` |
+  </Accordion>
+  <Accordion title="Groups">
+    | Pattern | Matches |
+    |---|---|
+    | `\(` | Start of a tagged (capturing) group |
+    | `\)` | End of a tagged group |
+    | `\n` | Back-reference to the nth tagged group (1–9) in the replacement string |
+  </Accordion>
+</AccordionGroup>
+
+## Replacement backreferences
+
+In the replacement string, use these placeholders to insert captured text:
+
+| Placeholder | Meaning |
+|---|---|
+| `$1` – `$9` | Content of the 1st through 9th numbered capture group |
+| `${name}` | Content of a named capture group |
+
+Both `$1`–`$9` and `\1`–`\9` notation are accepted for numbered groups.
+
+## Examples
+
+<Tabs>
+  <Tab title="Quote lines">
+    Find:
+    ```text
+    ^
+    ```
+    Replace with:
+    ```text
+    > 
+    ```
+    Prepends `> ` to every line.
+  </Tab>
+  <Tab title="Unquote lines">
+    Find:
+    ```text
+    ^> 
+    ```
+    Replace with:
+    ```text
+    (empty)
+    ```
+    Removes the `> ` prefix from quoted lines.
+  </Tab>
+  <Tab title="Remove line numbers">
+    Find:
+    ```text
+    ^[0-9]+
+    ```
+    Replace with:
+    ```text
+    (empty)
+    ```
+    Strips leading numbers from each line.
+  </Tab>
+  <Tab title="Tabs to spaces">
+    Find:
+    ```text
+    \t
+    ```
+    Replace with:
+    ```text
+      
+    ```
+    Converts each tab to two spaces.
+  </Tab>
+</Tabs>
+
+## Search in files
+
+Press `Ctrl+Shift+F` to open [grepWinNP3](/tools/grepwin), the integrated multi-file search tool. It supports PCRE2 regex search and replace across entire directory trees.
+
+<Note>
+The path to grepWinNP3 is configured via `grepWin.exe=grepWinNP3.exe` in `[Settings2]` of `Notepad3.ini`.
+</Note>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="grepWinNP3" href="/tools/grepwin">
+    Multi-file search and replace tool.
+  </Card>
+  <Card title="Keyboard shortcuts" href="/reference/keyboard-shortcuts">
+    Complete keyboard shortcut reference.
+  </Card>
+</CardGroup>

@@ -1,0 +1,148 @@
+---
+title: "Editing"
+description: "Powerful editing features in Notepad3: code folding, bookmarks, rectangular selection, line operations, text conversion, and more."
+---
+
+Notepad3 includes a broad set of editing capabilities built on the Scintilla editing component, covering everything from structural code navigation to precise text transformations.
+
+## Code folding
+
+Code folding lets you collapse and expand blocks of code to focus on relevant sections.
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+Alt+F` | Toggle all folds |
+| `Alt++` | Jump to next fold |
+| `Alt+-` | Jump to previous fold |
+| `Alt+←` | Collapse fold at cursor |
+| `Alt+→` | Expand fold at cursor |
+
+## Bookmarks
+
+Bookmarks let you mark lines for quick navigation within a file.
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+F2` | Toggle bookmark on current line |
+| `F2` | Go to next bookmark |
+| `Shift+F2` | Go to previous bookmark |
+| `Alt+F2` | Clear all bookmarks |
+
+## Word auto-completion
+
+Press `Ctrl+Alt+Enter` to trigger word auto-completion based on words already present in the document.
+
+<Tip>
+You can configure fill-up characters that automatically accept a completion suggestion. See `AutoCompleteFillUpChars` in the [advanced settings](/configuration/advanced-settings).
+</Tip>
+
+## Mark all occurrences
+
+Press `Alt+A` to toggle highlighting of all occurrences of the currently selected word. The status bar shows the occurrence count.
+
+## Undo and redo
+
+`Ctrl+Z` undoes the last action and `Ctrl+Y` redoes it. Both operations preserve the selection state, so the editor returns to the exact selection that existed before the change.
+
+Additional undo shortcuts: `Alt+Backspace`, `Ctrl+Shift+Y`. Additional redo: `Ctrl+Shift+Z`.
+
+## Visual Studio–style line copy and cut
+
+When no text is selected:
+
+- `Ctrl+C` copies the entire current line to the clipboard.
+- `Ctrl+X` cuts the entire current line.
+
+This behavior matches Visual Studio. It can be disabled via `NoCopyLineOnEmptySelection` and `NoCutLineOnEmptySelection` in the [advanced settings](/configuration/advanced-settings).
+
+## Rectangular selection
+
+Hold `Alt` and drag with the mouse, or use `Alt+Shift+Arrow` keys, to create a rectangular (column) selection across multiple lines.
+
+## Line operations
+
+<AccordionGroup>
+  <Accordion title="Move and duplicate">
+    | Shortcut | Action |
+    |---|---|
+    | `Alt+↑` | Move line or selected block up |
+    | `Alt+↓` | Move line or selected block down |
+    | `Ctrl+D` | Duplicate line or selection |
+  </Accordion>
+  <Accordion title="Delete and join">
+    | Shortcut | Action |
+    |---|---|
+    | `Ctrl+Shift+D` | Delete current line |
+    | `Ctrl+J` | Join lines |
+    | `Ctrl+I` | Split lines |
+  </Accordion>
+</AccordionGroup>
+
+## Text conversion
+
+<AccordionGroup>
+  <Accordion title="Case conversion">
+    | Shortcut | Action |
+    |---|---|
+    | `Ctrl+Shift+U` | Convert selection to uppercase |
+    | `Ctrl+U` | Convert selection to lowercase |
+    | `Ctrl+Alt+U` | Invert case of selection |
+    | `Ctrl+Alt+I` | Title case |
+    | `Ctrl+Alt+O` | Sentence case |
+  </Accordion>
+  <Accordion title="Encoding conversion">
+    | Shortcut | Action |
+    |---|---|
+    | `Ctrl+Shift+E` | URL encode selection |
+    | `Ctrl+Shift+R` | URL decode selection |
+    | `Ctrl+Alt+X` | Convert character to HEX |
+    | `Ctrl+Alt+C` | Convert HEX to character |
+  </Accordion>
+</AccordionGroup>
+
+## Insert GUIDs
+
+Press `Ctrl+Shift+.` to copy a newly generated GUID to the clipboard and insert it at the caret position.
+
+## Enclose selection
+
+Wrap the current selection in matching delimiters with a single keystroke:
+
+| Shortcut | Enclosure |
+|---|---|
+| `Ctrl+1` | Single quotes `''` |
+| `Ctrl+2` | Double quotes `""` |
+| `Ctrl+3` | Parentheses `()` |
+| `Ctrl+4` | Square brackets `[]` |
+| `Ctrl+5` | Curly braces `{}` |
+| `Ctrl+6` | Backticks ` `` ` |
+
+## Indentation
+
+| Shortcut | Action |
+|---|---|
+| `Tab` | Indent selected block |
+| `Shift+Tab` | Unindent selected block |
+| `Ctrl+Tab` | Insert a literal tab character |
+
+## Comment toggling
+
+Line comment shortcuts depend on the active syntax scheme (the comment character is determined per language).
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+Q` | Toggle line comment |
+| `Ctrl+Alt+Q` | Add line comment |
+| `Ctrl+Alt+Shift+Q` | Remove line comment |
+| `Ctrl+Shift+Q` | Stream (block) comment |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Search and Replace" href="/features/search-and-replace">
+    PCRE2 regex search, find/replace, and search in files.
+  </Card>
+  <Card title="Keyboard shortcuts" href="/reference/keyboard-shortcuts">
+    Complete keyboard shortcut reference.
+  </Card>
+</CardGroup>

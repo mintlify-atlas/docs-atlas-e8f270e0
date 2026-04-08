@@ -1,0 +1,88 @@
+---
+title: "Syntax Highlighting"
+description: "Syntax highlighting in Notepad3: 55+ supported languages powered by Scintilla and Lexilla, with customizable color schemes and font settings."
+---
+
+Notepad3 syntax highlighting is powered by [Scintilla](https://www.scintilla.org/) (the editing component) and [Lexilla](https://www.scintilla.org/Lexilla.html) (the lexer library). Lexilla provides the language-specific tokenizers; Scintilla applies the colors and styles defined in the active scheme.
+
+## Supported languages
+
+Over 55 languages are supported out of the box:
+
+> ANSI Art, Apache Config, Assembly, AutoHotkey, AutoIt3, AviSynth, Awk, Batch, C/C++, C#, CMake, CoffeeScript, CSS, CSV, D, Dart, Diff, F77/Fortran, Go, HTML/XML, Java, JavaScript, JSON, Julia, Kotlin, KiXtart, LaTeX, Lua, Makefiles, Markdown, MATLAB, Nim, NSIS, Pascal, Perl, PHP, PowerShell, Python, R/S-Plus, Registry, Resource Script, Ruby, Rust, Shell Script, SQL, SystemVerilog, Tcl, TOML, VBScript, VHDL, Verilog, Visual Basic, YAML, and more.
+
+See the [supported languages reference](/reference/supported-languages) for the full list with associated file extensions.
+
+## Automatic detection
+
+When you open a file, Notepad3 selects the syntax scheme automatically based on the file extension. For files with ambiguous or missing extensions, detection falls back to content analysis (for example, detecting HTML or XML from file content).
+
+## Emacs file variables
+
+Notepad3 reads Emacs-style file variables from the first and last 512 bytes of a file. The `mode:` variable forces a specific syntax scheme regardless of the file extension:
+
+```text
+# -*- mode: python; -*-
+```
+
+This is useful for files with non-standard extensions or no extension at all.
+
+<Note>
+File variable parsing can be disabled globally via `NoFileVariables=1` in `[Settings2]`, or bypassed for a single reload using `Alt+F8` (Ignore Encoding Tags).
+</Note>
+
+## Scheme selection shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `F12` | Open the syntax scheme selector |
+| `Shift+F12` | Switch to the 2nd common base scheme |
+| `Ctrl+F12` | Open the scheme customization dialog |
+| `Alt+F12` | Set the global default font |
+| `Ctrl+Alt+F12` | Set the current scheme's default font |
+
+The current scheme is also shown in the status bar. Double-click the scheme field to open the scheme selector directly.
+
+## Customizing schemes
+
+Open the scheme customization dialog with `Ctrl+F12`. From here you can adjust:
+
+- Foreground and background colors per token type
+- Font face, size, and style (bold, italic) per token type
+- Keyword lists for custom languages
+
+Changes are saved to the `Notepad3.ini` file under the scheme's named section.
+
+## Command-line scheme selection
+
+You can force a scheme at launch using command-line flags:
+
+| Flag | Effect |
+|---|---|
+| `/s` | Select a named syntax scheme |
+| `/d` | Select the default text scheme |
+| `/h` | Select the Web Source Code scheme |
+| `/x` | Select the XML Document scheme |
+
+Example:
+
+```bat
+Notepad3.exe /s "Python" myfile.py
+```
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Supported languages" href="/reference/supported-languages">
+    Full list of supported languages and file extensions.
+  </Card>
+  <Card title="Themes and schemes" href="/configuration/themes">
+    Configure and customize color schemes.
+  </Card>
+  <Card title="Development: adding lexers" href="/development/adding-lexers">
+    How to add a new syntax lexer to Notepad3.
+  </Card>
+  <Card title="Configuration overview" href="/configuration/overview">
+    INI-based configuration reference.
+  </Card>
+</CardGroup>

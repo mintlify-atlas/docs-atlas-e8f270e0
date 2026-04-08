@@ -1,0 +1,215 @@
+---
+title: "Adding Syntax Lexers"
+description: "Step-by-step guide for adding a new syntax highlighting lexer to Notepad3, including the EDITLEXER struct, registration, and localization requirements."
+---
+
+## Overview
+
+Notepad3 supports 50+ languages for syntax highlighting. Each language is defined in its own file under `src\StyleLexers\`, named `styleLexXXX.c`. All lexers follow the same `EDITLEXER` struct pattern defined in `src\StyleLexers\EditLexer.h`.
+
+Syntax highlighting is provided by **Lexilla** (vendored at `lexilla\`), which supplies the actual tokenization logic for each language. Notepad3's lexer files wire up a Lexilla lexer to keywords, style definitions, file extensions, and localization strings.
+
+## The EDITLEXER struct
+
+Defined in `src\StyleLexers\EditLexer.h`:
+
+```c
+typedef struct _editlexer
+{
+    int          lexerID;      // Scintilla/Lexilla ID
+    LPCSTR       lexerName;    // Lexilla Name (case sensitive)
+    int          resID;        // language resource
+    LPCWSTR      pszName;      // config/settings section
+    LPCWSTR      pszDefExt;    // default file name ext (4 reset)
+    WCHAR        szExtensions[STYLE_EXTENTIONS_BUFFER];
+    PKEYWORDLIST pKeyWords;
+    EDITSTYLE    Styles[];     // must be last
+
+} EDITLEXER, *PEDITLEXER;
+```
+
+Each field corresponds to a specific part of the lexer registration:
+
+| Field | Type | Purpose |
+|-------|------|---------|
+| `lexerID` | `int` | Scintilla lexer constant (e.g. `SCLEX_PYTHON`) |
+| `lexerName` | `LPCSTR` | Lexilla lexer name — must match exactly (case-sensitive) |
+| `resID` | `int` | String resource ID (e.g. `IDS_LEX_PYTHON`) for the UI display name |
+| `pszName` | `LPCWSTR` | INI section name used for per-language style settings |
+| `pszDefExt` | `LPCWSTR` | Default file extensions (semicolon-separated) |
+| `szExtensions` | `WCHAR[]` | Runtime buffer for user-configured extensions (initialize to `L""`) |
+| `pKeyWords` | `PKEYWORDLIST*` | Pointer to the `KEYWORDLIST` struct |
+| `Styles[]` | `EDITSTYLE[]` | Array of style entries (must be last in the struct) |
+
+<Warning>
+  The `lexerName` field is matched against Lexilla's internal lexer registry at runtime. It is **case-sensitive** and must exactly match the name used in the Lexilla source. Check `lexilla\lexers\` for the correct name if you are unsure.
+</Warning>
+
+## Real example: Python lexer
+
+The Python lexer in `src\StyleLexers\styleLexPY.c` is a good reference. It defines a keyword list with two sets (language keywords and standard library identifiers), then declares the `EDITLEXER` struct with its style array:
+
+```c
+KEYWORDLIST KeyWords_PY =
+{
+    // Keywords
+    "False None True and as assert break class continue def del elif else except exec finally for from global if "
+    "import in is lambda nonlocal not or pass print raise return try while with yield",
+
+    // Highlighted identifiers
+    "__main__ _dummy_thread _thread abc aifc argparse array ast asynchat asyncio asyncore atexit audioop "
+    "base64 bdb binascii binhex bisect builtins bz2 calendar cgi cgitb chunk cmath cmd code codecs "
+    /* ... truncated for brevity ... */
+    "wave weakref webbrowser winreg winsound wsgiref xdrlib xml xmlrpc zipfile zipimport zlib",
+
+    NULL,
+};
+
+
+EDITLEXER lexPY =
+{
+    SCLEX_PYTHON, "python", IDS_LEX_PYTHON, L"Python Script", L"py; pyw; pyx; pxd; pxi; boo; empy; cobra; gs", L"",
+    &KeyWords_PY, {
+        { {STYLE_DEFAULT}, IDS_LEX_STR_Default, L"Default", L"", L"" },
+        { {MULTI_STYLE(SCE_P_COMMENTLINE,SCE_P_COMMENTBLOCK,0,0)}, IDS_LEX_STR_Comment, L"Comment", L"fore:#007F00", L"" },
+        { {SCE_P_WORD}, IDS_LEX_STR_Keyword, L"Keyword", L"bold; fore:#00007F", L"" },
+        { {SCE_P_WORD2}, IDS_LEX_STR_Keyword2nd, L"Keyword 2nd", L"fore:#000088", L"" },
+        { {SCE_P_IDENTIFIER}, IDS_LEX_STR_Identifier, L"Identifier", L"", L"" },
+        { {SCE_P_ATTRIBUTE}, IDS_LEX_STR_Attrib, L"Attribute", L"fore:#008E8E", L"" },
+        { {MULTI_STYLE(SCE_P_CHARACTER,SCE_P_FCHARACTER,0,0)}, IDS_LEX_STR_63212, L"String Single Quoted", L"fore:#008800", L"" },
+        { {MULTI_STYLE(SCE_P_STRING,SCE_P_FSTRING,SCE_P_STRINGEOL,0)}, IDS_LEX_STR_63211, L"String Double Quoted", L"fore:#008800", L"" },
+        { {SCE_P_NUMBER}, IDS_LEX_STR_Number, L"Number", L"fore:#FF4000", L"" },
+        { {SCE_P_OPERATOR}, IDS_LEX_STR_Operator, L"Operator", L"bold; fore:#666600", L"" },
+        { {SCE_P_DEFNAME}, IDS_LEX_STR_FctName, L"Function Name", L"fore:#660066", L"" },
+        { {SCE_P_CLASSNAME}, IDS_LEX_STR_ClassName, L"Class Name", L"fore:#910048", L"" },
+        EDITLEXER_SENTINEL
+    }
+};
+```
+
+Note the use of `MULTI_STYLE()` to combine multiple Scintilla style constants into a single `EDITSTYLE` entry, and `EDITLEXER_SENTINEL` to terminate the `Styles[]` array.
+
+## Step-by-step guide
+
+<Steps>
+  <Step title="Create the lexer file">
+    Create `src\StyleLexers\styleLexNEW.c`, following the pattern above:
+
+    1. Include `StyleLexers.h`
+    2. Define your `KEYWORDLIST KeyWords_NEW` struct with keyword strings (use `NULL` as the final entry)
+    3. Define your `EDITLEXER lexNEW` struct
+
+    ```c
+    #include "StyleLexers.h"
+
+    KEYWORDLIST KeyWords_NEW =
+    {
+        "keyword1 keyword2 keyword3",  // keyword set 0
+        NULL,
+    };
+
+    EDITLEXER lexNEW =
+    {
+        SCLEX_NEW, "new", IDS_LEX_NEW_STR, L"New Language", L"new; nw", L"",
+        &KeyWords_NEW, {
+            { {STYLE_DEFAULT}, IDS_LEX_STR_Default, L"Default", L"", L"" },
+            { {SCE_NEW_COMMENT}, IDS_LEX_STR_Comment, L"Comment", L"fore:#007F00", L"" },
+            { {SCE_NEW_KEYWORD}, IDS_LEX_STR_Keyword, L"Keyword", L"bold; fore:#00007F", L"" },
+            EDITLEXER_SENTINEL
+        }
+    };
+    ```
+
+    The `SCLEX_NEW` and `SCE_NEW_*` constants come from Scintilla/Lexilla headers. Find them in `scintilla\include\SciLexer.h`.
+  </Step>
+
+  <Step title="Register in Styles.c">
+    Open `src\Styles.c` and add your lexer to the lexer array. Find the existing `g_pLexArray` (or equivalent) declaration and add a pointer to your `lexNEW`:
+
+    ```c
+    extern EDITLEXER lexNEW;
+    // ... in the array:
+    &lexNEW,
+    ```
+
+    Follow the alphabetical or categorical ordering already established in the file.
+  </Step>
+
+  <Step title="Add the string resource ID">
+    Open `language\common_res.h` and add a new `#define` for your lexer's display name string. Lexer string IDs use the `IDS_LEX_` prefix. Pick the next available ID in the existing sequence:
+
+    ```c
+    #define IDS_LEX_NEW_STR   1234   // use next available ID
+    ```
+  </Step>
+
+  <Step title="Add the English string">
+    Open `language\np3_en_us\strings_en_us.rc` and add your string to the appropriate `STRINGTABLE` block:
+
+    ```rc
+    STRINGTABLE
+    BEGIN
+        IDS_LEX_NEW_STR   "New Language"
+    END
+    ```
+  </Step>
+
+  <Step title="Add placeholder strings to all other locales">
+    Notepad3 has 25+ other locale files in `language\np3_LANG_COUNTRY\strings_*.rc`. Add the English text as a placeholder to every one of them. Translators will update these later.
+
+    ```rc
+    STRINGTABLE
+    BEGIN
+        IDS_LEX_NEW_STR   "New Language"   // placeholder — to be translated
+    END
+    ```
+
+    <Tip>
+      The project's Python virtual environment at `.venv\` is useful for bulk operations across the 26 locale files. Use `.venv\Scripts\python.exe` to run a script that appends the new string entry to each `strings_*.rc` file automatically.
+    </Tip>
+  </Step>
+
+  <Step title="Declare the extern in EditLexer.h">
+    Add an `extern` declaration for your lexer variable at the bottom of the extern block in `src\StyleLexers\EditLexer.h`:
+
+    ```c
+    extern EDITLEXER lexNEW;   // New Language
+    ```
+
+    This makes the lexer visible to `Styles.c` and any other translation unit that includes `EditLexer.h`.
+  </Step>
+
+  <Step title="Build and verify">
+    Run `Version.ps1`, then build and launch Notepad3. Open **Settings → Syntax Schemes** and verify that your new language appears in the list with the correct name, file extensions, and keyword highlighting.
+  </Step>
+</Steps>
+
+## EDITSTYLE entry format
+
+Each entry in the `Styles[]` array has the structure:
+
+```c
+{ {style_id}, resource_string_id, L"Display Name", L"default_value", L"" }
+```
+
+| Field | Purpose |
+|-------|---------|
+| `style_id` | Scintilla `SCE_*` constant, or `MULTI_STYLE(a, b, c, d)` to combine up to 4 |
+| `resource_string_id` | Shared `IDS_LEX_STR_*` ID or a lexer-specific one |
+| `L"Display Name"` | Name shown in the Customize Schemes dialog |
+| `L"default_value"` | Default style spec (e.g. `"bold; fore:#00007F; back:#FFFFFF"`) |
+| `L""` | User-overridden style value (empty by default; filled at runtime from INI) |
+
+The array must end with the `EDITLEXER_SENTINEL` macro.
+
+## Finding Lexilla lexer names
+
+To find the correct `lexerName` string for a given language:
+
+1. Look in `lexilla\lexers\` for the corresponding `Lex*.cxx` file
+2. Find the `LexerModule` declaration — the string passed there is the name you need
+3. Cross-reference with `scintilla\include\SciLexer.h` for the `SCLEX_*` and `SCE_*` constants
+
+<Info>
+  Not all Lexilla lexers are exposed in Notepad3. If a Lexilla lexer exists but is not yet registered, you can enable it by completing the steps above. If the language has no Lexilla lexer, you would need to either write one or use `SCLEX_CONTAINER` for a custom implementation.
+</Info>
